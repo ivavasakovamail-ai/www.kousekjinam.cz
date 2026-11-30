@@ -287,61 +287,82 @@
         </radialGradient>
       </defs>
 
-      <!-- Velká tyrkysová malba vpravo nahoře -->
+      <!--
+        PRAVÝ HORNÍ OKRAJ
+        Malba je posunutá úplně doprava a nahoru.
+        Nezasahuje do sloupce s textem.
+      -->
       <g filter="url(#watercolorTexture)">
-        <ellipse cx="1130" cy="170" rx="390" ry="260"
+        <ellipse cx="1450" cy="-35" rx="340" ry="240"
                  fill="url(#turquoise)"/>
-        <ellipse cx="1320" cy="280" rx="280" ry="230"
+        <ellipse cx="1410" cy="130" rx="250" ry="220"
                  fill="url(#deepTeal)"/>
-        <ellipse cx="990" cy="330" rx="310" ry="190"
+        <ellipse cx="1250" cy="-65" rx="260" ry="170"
                  fill="url(#paleTurquoise)"/>
 
-        <ellipse cx="1190" cy="80" rx="300" ry="170"
-                 fill="#39c5b9" opacity=".22"/>
-        <ellipse cx="1370" cy="450" rx="240" ry="300"
+        <ellipse cx="1420" cy="270" rx="180" ry="220"
                  fill="#2caaa2" opacity=".20"/>
       </g>
 
-      <!-- Žluté pigmentové skvrny -->
+      <!-- Žluté pigmenty pouze v horním pravém rohu -->
       <g filter="url(#softPigment)">
-        <ellipse cx="1280" cy="180" rx="170" ry="120"
-                 fill="url(#yellow)"/>
-        <ellipse cx="900" cy="480" rx="150" ry="120"
-                 fill="url(#yellow)"/>
-        <ellipse cx="180" cy="850" rx="230" ry="160"
+        <ellipse cx="1320" cy="35" rx="150" ry="100"
                  fill="url(#yellow)"/>
       </g>
 
-      <!-- Tyrkysová spodní levá část -->
+      <!--
+        LEVÝ SPODNÍ OKRAJ
+        Barevná plocha je pod textovou částí.
+      -->
       <g filter="url(#watercolorTexture)">
-        <ellipse cx="100" cy="930" rx="340" ry="260"
+        <ellipse cx="-55" cy="1090" rx="330" ry="230"
                  fill="url(#turquoise)"/>
-        <ellipse cx="260" cy="1050" rx="270" ry="190"
+        <ellipse cx="100" cy="1110" rx="250" ry="180"
                  fill="url(#deepTeal)"/>
-        <ellipse cx="390" cy="890" rx="220" ry="180"
+        <ellipse cx="310" cy="1080" rx="180" ry="150"
                  fill="url(#paleTurquoise)"/>
       </g>
 
-      <!-- Jemné organické barevné stopy -->
+      <!-- Žlutý pigment vlevo dole -->
+      <g filter="url(#softPigment)">
+        <ellipse cx="120" cy="1050" rx="190" ry="130"
+                 fill="url(#yellow)"/>
+      </g>
+
+      <!--
+        PRAVÝ SPODNÍ OKRAJ
+        Jemná barevná stopa mimo obsah.
+      -->
+      <g filter="url(#watercolorTexture)">
+        <ellipse cx="1480" cy="1030" rx="270" ry="190"
+                 fill="url(#turquoise)"/>
+        <ellipse cx="1400" cy="1100" rx="210" ry="160"
+                 fill="url(#deepTeal)"/>
+      </g>
+
+      <!-- Organické tahy štětce na okrajích -->
       <g fill="none" stroke-linecap="round">
-        <path d="M900 30 C1080 110 1120 260 1390 320"
-              stroke="#28a99f" stroke-width="45" opacity=".10"/>
-        <path d="M1040 0 C1200 100 1250 210 1440 230"
+        <path d="M1180 -15 C1270 35 1350 95 1470 125"
+              stroke="#28a99f" stroke-width="45" opacity=".12"/>
+
+        <path d="M1280 -30 C1360 20 1400 70 1470 80"
               stroke="#f0c64c" stroke-width="25" opacity=".18"/>
-        <path d="M0 850 C150 760 250 930 420 1000"
-              stroke="#238f89" stroke-width="38" opacity=".13"/>
-        <path d="M1080 450 C1210 390 1320 490 1440 430"
+
+        <path d="M-50 930 C70 850 150 1010 270 1070"
+              stroke="#238f89" stroke-width="38" opacity=".15"/>
+
+        <path d="M1330 900 C1400 850 1460 910 1510 870"
               stroke="#39bdb2" stroke-width="32" opacity=".16"/>
       </g>
 
-      <!-- Drobné pigmentové body -->
-      <g fill="#258d85" opacity=".16">
-        <circle cx="1050" cy="390" r="8"/>
-        <circle cx="1190" cy="420" r="5"/>
-        <circle cx="1350" cy="110" r="9"/>
-        <circle cx="250" cy="800" r="7"/>
-        <circle cx="340" cy="960" r="5"/>
-        <circle cx="980" cy="210" r="4"/>
+      <!-- Drobné pigmentové body mimo text -->
+      <g fill="#258d85" opacity=".2">
+        <circle cx="1370" cy="210" r="8"/>
+        <circle cx="1280" cy="115" r="5"/>
+        <circle cx="1430" cy="340" r="9"/>
+        <circle cx="80" cy="1000" r="7"/>
+        <circle cx="220" cy="1060" r="5"/>
+        <circle cx="1330" cy="970" r="6"/>
       </g>
     </svg>
 
