@@ -87,11 +87,25 @@ body {
 }
 
 .logo-sub {
+  display: flex;
+  align-items: center;
   margin-left: 27px;
   font-size: .88em;
   font-style: italic;
   font-weight: normal;
   letter-spacing: -1.5px;
+  white-space: nowrap;
+}
+
+.logo-dot {
+  display: inline-block;
+  flex: 0 0 5px;
+  width: 5px;
+  height: 5px;
+  margin-left: 5px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #C5A15A;
 }
 
 main {
@@ -285,6 +299,14 @@ footer {
     margin-left: 24px;
   }
 
+  .logo-dot {
+    flex-basis: 4px;
+    width: 4px;
+    height: 4px;
+    margin-left: 4px;
+    margin-top: 4px;
+  }
+
   main { padding: 45px 8% 35px; }
 
   h1 {
@@ -445,7 +467,7 @@ footer {
   >
     <span class="logo">
       <span class="logo-main">Kousek</span>
-      <span class="logo-sub">jinam</span>
+      <span class="logo-sub">jinam<span class="logo-dot"></span></span>
     </span>
   </a>
 </header>
