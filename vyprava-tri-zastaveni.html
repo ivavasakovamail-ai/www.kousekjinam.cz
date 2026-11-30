@@ -354,7 +354,7 @@ header.intro {
 }
 
 .final-button {
-  font-weight: 700;
+  font-weight: 400;
 }
 
 /* ZPĚT */
@@ -543,6 +543,19 @@ header.intro {
   font-size: 19px !important;
   font-style: italic;
   text-align: right;
+}
+
+/* TYPOGRAFICKÉ ZVÝRAZNĚNÍ DŮLEŽITÉ VĚTY */
+
+.highlight-sentence {
+  display: block;
+  margin: 25px 0 23px;
+  color: var(--teal);
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.55;
+  text-align: center;
 }
 
 /* ODMĚNY */
@@ -895,6 +908,11 @@ header.intro {
     font-size: 21px !important;
   }
 
+  .highlight-sentence {
+    margin: 22px 0 20px;
+    font-size: 19px;
+  }
+
   .finished {
     margin-top: 42px;
     padding: 36px 22px;
@@ -1192,14 +1210,14 @@ header.intro {
     <div class="task-panel" id="task3">
       <p>Došel jsi až sem. Teď už nemusíš nikam spěchat.</p>
       <p class="pause-line"><strong>Tady a teď.</strong></p>
-      <p>Krása světa vzniká v mysli. Všimni si, kde stojíš a co tě obklopuje. Všímej si i toho, co nosíš v sobě.</p>
+      <p><span class="highlight-sentence">Krása světa vzniká v mysli.</span> Všimni si, kde stojíš a co tě obklopuje. Všímej si i toho, co nosíš v sobě.</p>
       <p class="pause-line second"><strong>Teď nic nemusíš.</strong></p>
       <p>Pokud zazvoní telefon, nevezmeš ho. Je to tvůj čas. Vezmi si ho, kolik potřebuješ.</p>
       <p>A užij si klid.</p>
       <p class="pause-ending">Tady a teď je.</p>
 
       <div class="button-row">
-        <button class="action-button final-button" onclick="completeStep(3)">Svůj čas jsem si užil.</button>
+        <button class="action-button final-button" onclick="completeStep(3)">Svůj čas jsem si užil. <span class="arrow">→</span></button>
       </div>
     </div>
   </div>
