@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kousek jinam</title>
 
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23285D59'/%3E%3Ctext x='32' y='48' text-anchor='middle' font-family='Georgia,serif' font-size='52' font-style='italic' fill='%23F8F5EB'%3EK%3C/text%3E%3C/svg%3E">
+
   <style>
     * {
       box-sizing: border-box;
@@ -47,13 +49,29 @@
       align-items: center;
     }
 
+    /* Logo Kousek jinam */
     .logo {
-      font-family: Georgia, serif;
-      font-size: 43px;
-      line-height: .9;
-      font-style: italic;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
       color: #285d59;
-      letter-spacing: -2px;
+      font-family: Georgia, serif;
+      font-size: 39px;
+      line-height: .95;
+      letter-spacing: -1.8px;
+      text-decoration: none;
+    }
+
+    .logo-main {
+      font-style: normal;
+    }
+
+    .logo-sub {
+      margin-left: 27px;
+      font-size: .88em;
+      font-style: italic;
+      font-weight: normal;
+      letter-spacing: -1.5px;
     }
 
     main {
@@ -190,7 +208,11 @@
       }
 
       .logo {
-        font-size: 38px;
+        font-size: 35px;
+      }
+
+      .logo-sub {
+        margin-left: 24px;
       }
 
       main {
@@ -287,11 +309,7 @@
         </radialGradient>
       </defs>
 
-      <!--
-        PRAVÝ HORNÍ OKRAJ
-        Malba je posunutá úplně doprava a nahoru.
-        Nezasahuje do sloupce s textem.
-      -->
+      <!-- PRAVÝ HORNÍ OKRAJ -->
       <g filter="url(#watercolorTexture)">
         <ellipse cx="1450" cy="-35" rx="340" ry="240"
                  fill="url(#turquoise)"/>
@@ -310,10 +328,7 @@
                  fill="url(#yellow)"/>
       </g>
 
-      <!--
-        LEVÝ SPODNÍ OKRAJ
-        Barevná plocha je pod textovou částí.
-      -->
+      <!-- LEVÝ SPODNÍ OKRAJ -->
       <g filter="url(#watercolorTexture)">
         <ellipse cx="-55" cy="1090" rx="330" ry="230"
                  fill="url(#turquoise)"/>
@@ -329,10 +344,7 @@
                  fill="url(#yellow)"/>
       </g>
 
-      <!--
-        PRAVÝ SPODNÍ OKRAJ
-        Jemná barevná stopa mimo obsah.
-      -->
+      <!-- PRAVÝ SPODNÍ OKRAJ -->
       <g filter="url(#watercolorTexture)">
         <ellipse cx="1480" cy="1030" rx="270" ry="190"
                  fill="url(#turquoise)"/>
@@ -367,7 +379,10 @@
     </svg>
 
     <header>
-      <div class="logo">Kousek<br>jinam</div>
+      <a class="logo" href="index.html" aria-label="Kousek jinam – úvodní stránka">
+        <span class="logo-main">Kousek</span>
+        <span class="logo-sub">jinam</span>
+      </a>
     </header>
 
     <main>
