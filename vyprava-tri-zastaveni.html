@@ -55,13 +55,29 @@ body {
   pointer-events: none;
 }
 
-/* HLAVIČKA */
+/* HLAVIČKA A ODKAZ NA HOMEPAGE */
 
-header {
+.site-header {
   height: 105px;
   padding: 25px 9%;
   display: flex;
   align-items: center;
+}
+
+.logo-link {
+  display: inline-block;
+  color: #285d59;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.logo-link:hover {
+  opacity: 0.75;
+}
+
+.logo-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
 }
 
 .logo {
@@ -739,7 +755,7 @@ header.intro {
 /* TABLET */
 
 @media (min-width: 601px) and (max-width: 1050px) {
-  header {
+  .site-header {
     padding: 25px 7%;
   }
 
@@ -760,7 +776,7 @@ header.intro {
     border-radius: 0;
   }
 
-  header {
+  .site-header {
     height: 120px;
     padding: 30px 8%;
   }
@@ -1001,8 +1017,12 @@ header.intro {
   </g>
 </svg>
 
-<header>
-  <div class="logo">Kousek<br>jinam</div>
+<!-- KLIKNUTELNÉ LOGO VEDOUCÍ NA HOMEPAGE -->
+
+<header class="site-header">
+  <a class="logo-link" href="index.html" aria-label="Kousek jinam, úvodní stránka">
+    <div class="logo">Kousek<br>jinam</div>
+  </a>
 </header>
 
 <div class="content">
@@ -1026,6 +1046,8 @@ header.intro {
 
 <section class="steps">
 
+<!-- PRVNÍ ZASTAVENÍ -->
+
 <article class="step active" id="step1">
   <button class="step-header" id="header1" onclick="openStep(1)">
     <span class="step-number">1</span>
@@ -1042,7 +1064,7 @@ header.intro {
       <p><strong>Vyjdi ven.</strong> V tuto chvíli už jsi na trase. Vyhlédni si nejbližší strom v okolí.</p>
       <p>Teď na chvíli <strong>zpomal.</strong> Zhluboka se nadechni a pomalu vydechni. Nech za sebou všechny myšlenky na to, co musíš udělat, co tě čeká nebo co právě řešíš.</p>
       <p><strong>Zapusť kořeny.</strong> Vnímej místo, kde právě jsi. Nikam nespěchej. Teď máš chvíli jen pro sebe.</p>
-      <p>Až budeš připraven, otevři první úkol.</p>
+      <p>Až budeš připravený, otevři první úkol.</p>
 
       <div class="button-row">
         <button class="action-button" onclick="arriveAtStep(1)">Jsem připraven na první úkol. <span class="arrow">→</span></button>
@@ -1083,6 +1105,8 @@ header.intro {
     <span class="reward-title">Bublina představivosti</span>
   </div>
 </article>
+
+<!-- DRUHÉ ZASTAVENÍ -->
 
 <article class="step locked" id="step2">
   <button class="step-header" id="header2" onclick="openStep(2)" disabled>
@@ -1138,6 +1162,8 @@ header.intro {
     <span class="reward-title">Otisk, který zůstává</span>
   </div>
 </article>
+
+<!-- TŘETÍ ZASTAVENÍ -->
 
 <article class="step locked" id="step3">
   <button class="step-header" id="header3" onclick="openStep(3)" disabled>
@@ -1198,6 +1224,8 @@ header.intro {
 
 </section>
 
+<!-- ZÁVĚREČNÁ ČÁST -->
+
 <section class="finished" id="finished">
   <h2>Kousek jinam. Do sebe.</h2>
   <p>
@@ -1212,6 +1240,8 @@ header.intro {
     Protože někdy ta nejdůležitější cesta vede dovnitř.
   </p>
 </section>
+
+<!-- ZPĚTNÁ VAZBA -->
 
 <section class="feedback-section" id="feedback">
 
