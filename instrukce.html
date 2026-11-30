@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#F8F5EB">
 <title>Jak funguje výprava | Kousek jinam</title>
 
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23285D59'/%3E%3Ctext x='32' y='48' text-anchor='middle' font-family='Georgia,serif' font-size='52' font-style='italic' fill='%23F8F5EB'%3EK%3C/text%3E%3C/svg%3E">
+
 <style>
 * { box-sizing: border-box; }
 
@@ -57,8 +59,11 @@ body {
   align-items: center;
 }
 
+/* Logo Kousek jinam */
 .logo-link {
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
   color: var(--teal);
   text-decoration: none;
   transition: opacity .2s ease;
@@ -67,12 +72,26 @@ body {
 .logo-link:hover { opacity: .75; }
 
 .logo {
-  font-family: Georgia, serif;
-  font-size: 43px;
-  line-height: .9;
-  font-style: italic;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
   color: var(--teal);
-  letter-spacing: -2px;
+  font-family: Georgia, serif;
+  font-size: 39px;
+  line-height: .95;
+  letter-spacing: -1.8px;
+}
+
+.logo-main {
+  font-style: normal;
+}
+
+.logo-sub {
+  margin-left: 27px;
+  font-size: .88em;
+  font-style: italic;
+  font-weight: normal;
+  letter-spacing: -1.5px;
 }
 
 main {
@@ -258,7 +277,13 @@ footer {
     padding: 25px 8%;
   }
 
-  .logo { font-size: 38px; }
+  .logo {
+    font-size: 35px;
+  }
+
+  .logo-sub {
+    margin-left: 24px;
+  }
 
   main { padding: 45px 8% 35px; }
 
@@ -418,7 +443,10 @@ footer {
     class="logo-link"
     aria-label="Kousek jinam, úvodní stránka"
   >
-    <div class="logo">Kousek<br>jinam</div>
+    <span class="logo">
+      <span class="logo-main">Kousek</span>
+      <span class="logo-sub">jinam</span>
+    </span>
   </a>
 </header>
 
