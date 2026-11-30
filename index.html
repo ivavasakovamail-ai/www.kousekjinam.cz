@@ -1,289 +1,382 @@
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kousek jinam</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kousek jinam</title>
 
-<style>
-* {
-  box-sizing: border-box;
-}
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-body {
-  margin: 0;
-  background: #f8f5eb;
-  color: #405448;
-  font-family: Arial, sans-serif;
-}
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #f3f0e7;
+      color: #405448;
+      font-family: Arial, sans-serif;
+    }
 
-.page {
-  max-width: 1440px;
-  min-height: 100vh;
-  margin: 0 auto;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 100% 25%, rgba(147,179,143,.55), transparent 23%),
-    radial-gradient(ellipse at 105% 57%, rgba(231,195,103,.48), transparent 20%),
-    radial-gradient(ellipse at 90% 82%, rgba(199,133,111,.42), transparent 25%),
-    radial-gradient(ellipse at 0% 85%, rgba(135,184,177,.38), transparent 20%),
-    #f8f5eb;
-  border-radius: 30px;
-}
+    .page {
+      position: relative;
+      isolation: isolate;
+      max-width: 1440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 30px;
+      background: #f8f5eb;
+    }
 
-header {
-  min-height: 145px;
-  padding: 28px 8%;
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid rgba(64,84,72,.14);
-}
+    /* Akvarelové pozadí */
+    .watercolor {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
 
-.logo {
-  font-family: Georgia, serif;
-  font-size: 43px;
-  font-style: italic;
-  line-height: .9;
-  color: #405448;
-  text-decoration: none;
-}
+    header {
+      height: 145px;
+      padding: 42px 9%;
+      display: flex;
+      align-items: center;
+    }
 
-main {
-  padding: 100px 9% 85px;
-}
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 43px;
+      line-height: .9;
+      font-style: italic;
+      color: #285d59;
+      letter-spacing: -2px;
+    }
 
-.hero {
-  max-width: 1160px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: .95fr 1.05fr;
-  column-gap: 100px;
-  align-items: center;
-}
+    main {
+      padding: 100px 9% 85px;
+    }
 
-.hero-left {
-  padding: 20px 0;
-}
+    .hero {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 100px;
+      align-items: center;
+    }
 
-.hero-title {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(42px, 4.3vw, 62px);
-  font-weight: normal;
-  line-height: 1.15;
-  letter-spacing: -1.8px;
-  color: #405448;
-  margin: 0;
-}
+    .hero-title {
+      max-width: 570px;
+      font-family: Georgia, serif;
+      font-size: clamp(48px, 5.4vw, 78px);
+      line-height: 1.08;
+      font-weight: normal;
+      letter-spacing: -2.5px;
+      color: #285b56;
+      margin: 0;
+    }
 
-.hero-title span {
-  display: block;
-}
+    .hero-title em {
+      color: #d3a82e;
+      font-weight: normal;
+    }
 
-.hero-title .title-pause {
-  margin-top: 20px;
-  margin-left: 25px;
-}
+    .divider {
+      width: 90px;
+      height: 2px;
+      margin-top: 40px;
+      background: #d4ae42;
+    }
 
-/* Jemná linka a dramatická pauza */
-.title-divider {
-  width: 48px;
-  height: 1px;
-  background: rgba(152,113,92,.55);
-  margin: 30px 0 65px;
-}
+    .intro {
+      max-width: 510px;
+      padding-top: 10px;
+    }
 
-.hero-right {
-  max-width: 570px;
-}
+    .intro p {
+      font-size: 18px;
+      line-height: 1.85;
+      color: #52665c;
+      margin: 0 0 25px;
+    }
 
-.intro {
-  font-size: 18px;
-  line-height: 1.9;
-  color: #6f746b;
-}
+    /* Jediná změna: tyrkysové tlačítko */
+    .cta {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 19px 32px;
+      border: 1px solid #168e87;
+      border-radius: 4px;
+      background: #168e87;
+      color: #fffdf5;
+      text-decoration: none;
+      font-size: 15px;
+      letter-spacing: .3px;
+      transition: background .25s, color .25s, transform .25s;
+    }
 
-.intro p {
-  margin: 0 0 22px;
-}
+    .cta:hover {
+      background: #125f5b;
+      border-color: #125f5b;
+      color: #fffdf5;
+      transform: translateY(-2px);
+    }
 
-.button {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 22px 32px;
-  background: #526c56;
-  color: white;
-  text-decoration: none;
-  border-radius: 50px;
-  font-size: 17px;
-  box-shadow: 0 5px 16px rgba(64,84,72,.12);
-  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
-}
+    .cta:focus-visible {
+      outline: 3px solid #d3a82e;
+      outline-offset: 4px;
+    }
 
-.button:hover {
-  background: #405448;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(64,84,72,.18);
-}
+    footer {
+      padding: 30px 9% 40px;
+      color: #718078;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+    }
 
-footer {
-  margin-top: 55px;
-  padding: 35px 20px;
-  text-align: center;
-  border-top: 1px solid rgba(64,84,72,.15);
-  color: #657461;
-  font-family: Georgia, serif;
-  font-size: 23px;
-}
+    @media (min-width: 1051px) {
+      .hero {
+        min-height: 480px;
+      }
+    }
 
-/* Tablet */
-@media (min-width:601px) and (max-width:1050px) {
-  main {
-    padding: 85px 7% 55px;
-  }
+    @media (min-width: 601px) and (max-width: 1050px) {
+      header {
+        padding: 35px 7%;
+      }
 
-  .hero {
-    column-gap: 45px;
-  }
+      main {
+        padding: 75px 7%;
+      }
 
-  .hero-title {
-    font-size: 45px;
-  }
+      .hero {
+        grid-template-columns: 1fr 1fr;
+        gap: 45px;
+      }
 
-  .intro {
-    font-size: 17px;
-  }
+      .hero-title {
+        font-size: clamp(43px, 6vw, 64px);
+      }
 
-  .title-divider {
-    margin-bottom: 50px;
-  }
-}
+      .intro p {
+        font-size: 16px;
+      }
+    }
 
-/* Mobil */
-@media (max-width:600px) {
-  .page {
-    border-radius: 0;
-  }
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+      }
 
-  header {
-    min-height: 140px;
-    padding: 25px 30px;
-  }
+      .page {
+        border-radius: 0;
+        min-height: 100vh;
+      }
 
-  .logo {
-    font-size: 37px;
-  }
+      header {
+        height: 120px;
+        padding: 30px 8%;
+      }
 
-  main {
-    padding: 75px 30px 35px;
-  }
+      .logo {
+        font-size: 38px;
+      }
 
-  .hero {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
+      main {
+        padding: 55px 8% 65px;
+      }
 
-  .hero-left {
-    padding: 0;
-  }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
 
-  .hero-title {
-    font-size: 38px;
-    line-height: 1.17;
-    letter-spacing: -1.2px;
-    margin-bottom: 0;
-  }
+      .hero-title {
+        font-size: clamp(45px, 12vw, 62px);
+        letter-spacing: -1.8px;
+      }
 
-  .hero-title .title-pause {
-    margin-top: 18px;
-    margin-left: 15px;
-  }
+      .divider {
+        margin-top: 30px;
+      }
 
-  .title-divider {
-    margin: 25px 0 45px;
-  }
+      .intro {
+        padding-top: 0;
+      }
 
-  .hero-right {
-    max-width: none;
-  }
+      .intro p {
+        font-size: 16px;
+        line-height: 1.8;
+      }
 
-  .intro {
-    font-size: 17px;
-    line-height: 1.85;
-  }
+      .cta {
+        margin-top: 10px;
+      }
 
-  .intro p {
-    margin-bottom: 18px;
-  }
-
-  .button {
-    margin-top: 20px;
-    padding: 20px 27px;
-    font-size: 16px;
-  }
-
-  footer {
-    font-size: 21px;
-  }
-}
-</style>
+      footer {
+        padding: 25px 8% 35px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<div class="page">
+  <div class="page">
 
-  <header>
-    <a href="#" class="logo">Kousek<br>jinam</a>
-  </header>
+    <svg
+      class="watercolor"
+      viewBox="0 0 1440 1100"
+      preserveAspectRatio="xMidYMid slice"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <filter id="watercolorTexture" x="-30%" y="-30%" width="160%" height="160%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.012"
+            numOctaves="3"
+            seed="12"
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="45"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
 
-  <main>
-    <section class="hero">
+        <filter id="softPigment">
+          <feGaussianBlur stdDeviation="25"/>
+        </filter>
 
-      <div class="hero-left">
-        <h1 class="hero-title">
-          <span>Změň na chvíli</span>
-          <span>směr své pozornosti</span>
-          <span class="title-pause"> </span>
-        </h1>
+        <radialGradient id="turquoise">
+          <stop offset="0" stop-color="#36c8bd" stop-opacity=".88"/>
+          <stop offset=".48" stop-color="#39b9b1" stop-opacity=".68"/>
+          <stop offset="1" stop-color="#39b9b1" stop-opacity="0"/>
+        </radialGradient>
 
-        <div class="title-divider"></div>
-      </div>
+        <radialGradient id="deepTeal">
+          <stop offset="0" stop-color="#176c68" stop-opacity=".75"/>
+          <stop offset=".55" stop-color="#267f78" stop-opacity=".48"/>
+          <stop offset="1" stop-color="#267f78" stop-opacity="0"/>
+        </radialGradient>
 
-      <div class="hero-right">
+        <radialGradient id="yellow">
+          <stop offset="0" stop-color="#f2cd54" stop-opacity=".85"/>
+          <stop offset=".5" stop-color="#f1c84d" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#f1c84d" stop-opacity="0"/>
+        </radialGradient>
+
+        <radialGradient id="paleTurquoise">
+          <stop offset="0" stop-color="#7adbd0" stop-opacity=".65"/>
+          <stop offset="1" stop-color="#7adbd0" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Velká tyrkysová malba vpravo nahoře -->
+      <g filter="url(#watercolorTexture)">
+        <ellipse cx="1130" cy="170" rx="390" ry="260"
+                 fill="url(#turquoise)"/>
+        <ellipse cx="1320" cy="280" rx="280" ry="230"
+                 fill="url(#deepTeal)"/>
+        <ellipse cx="990" cy="330" rx="310" ry="190"
+                 fill="url(#paleTurquoise)"/>
+
+        <ellipse cx="1190" cy="80" rx="300" ry="170"
+                 fill="#39c5b9" opacity=".22"/>
+        <ellipse cx="1370" cy="450" rx="240" ry="300"
+                 fill="#2caaa2" opacity=".20"/>
+      </g>
+
+      <!-- Žluté pigmentové skvrny -->
+      <g filter="url(#softPigment)">
+        <ellipse cx="1280" cy="180" rx="170" ry="120"
+                 fill="url(#yellow)"/>
+        <ellipse cx="900" cy="480" rx="150" ry="120"
+                 fill="url(#yellow)"/>
+        <ellipse cx="180" cy="850" rx="230" ry="160"
+                 fill="url(#yellow)"/>
+      </g>
+
+      <!-- Tyrkysová spodní levá část -->
+      <g filter="url(#watercolorTexture)">
+        <ellipse cx="100" cy="930" rx="340" ry="260"
+                 fill="url(#turquoise)"/>
+        <ellipse cx="260" cy="1050" rx="270" ry="190"
+                 fill="url(#deepTeal)"/>
+        <ellipse cx="390" cy="890" rx="220" ry="180"
+                 fill="url(#paleTurquoise)"/>
+      </g>
+
+      <!-- Jemné organické barevné stopy -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M900 30 C1080 110 1120 260 1390 320"
+              stroke="#28a99f" stroke-width="45" opacity=".10"/>
+        <path d="M1040 0 C1200 100 1250 210 1440 230"
+              stroke="#f0c64c" stroke-width="25" opacity=".18"/>
+        <path d="M0 850 C150 760 250 930 420 1000"
+              stroke="#238f89" stroke-width="38" opacity=".13"/>
+        <path d="M1080 450 C1210 390 1320 490 1440 430"
+              stroke="#39bdb2" stroke-width="32" opacity=".16"/>
+      </g>
+
+      <!-- Drobné pigmentové body -->
+      <g fill="#258d85" opacity=".16">
+        <circle cx="1050" cy="390" r="8"/>
+        <circle cx="1190" cy="420" r="5"/>
+        <circle cx="1350" cy="110" r="9"/>
+        <circle cx="250" cy="800" r="7"/>
+        <circle cx="340" cy="960" r="5"/>
+        <circle cx="980" cy="210" r="4"/>
+      </g>
+    </svg>
+
+    <header>
+      <div class="logo">Kousek<br>jinam</div>
+    </header>
+
+    <main>
+      <section class="hero">
+
+        <div>
+          <h1 class="hero-title">
+            Změň na chvíli<br>
+            směr své<br>
+            <em>pozornosti</em>
+          </h1>
+          <div class="divider"></div>
+        </div>
+
         <div class="intro">
-
           <p>
-            Každý den nás něco zaměstnává. Práce, povinnosti,
-            lidé. A přitom v sobě máme celý svět,
-            který ne vždy vnímáme.
+            Každý den nás něco zaměstnává. Práce, povinnosti, lidé.
+            A přitom v sobě máme celý svět, který ne vždy vnímáme.
           </p>
 
           <p>
-            Vydej se na krátkou řízenou procházku. Čekají tě tři krátká zastavení.
-            Tři příležitosti zpomalit, naslouchat sobě,
-            nechat pracovat fantazii a vnímat přítomný okamžik. 
-            </p>
+            Vydej se na krátkou řízenou procházku. Čekají tě tři
+            krátká zastavení. Tři příležitosti zpomalit, naslouchat
+            sobě, nechat pracovat fantazii a vnímat přítomný okamžik.
+          </p>
 
+          <a class="cta" href="instrukce.html">
+            Vydat se kousek jinam →
+          </a>
         </div>
 
-        <a href="instrukce.html" class="button">
-          Vydat se kousek jinam&nbsp; →
-        </a>
-      </div>
+      </section>
+    </main>
 
-    </section>
-  </main>
+    <footer>
+      Kousek jinam. K sobě.
+    </footer>
 
-  <footer>
-    Kousek jinam. K sobě.
-  </footer>
-
-</div>
+  </div>
 </body>
 </html>
-
