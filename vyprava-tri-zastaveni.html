@@ -1,75 +1,146 @@
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#F7F5EF">
+<meta name="theme-color" content="#F8F5EB">
 <title>Tři zastavení | Kousek jinam</title>
+
 <style>
 * { box-sizing: border-box; }
 
+:root {
+  --paper: #F8F5EB;
+  --background: #F3F0E7;
+  --teal: #285D59;
+  --teal-dark: #20504D;
+  --turquoise: #168E87;
+  --green: #52665C;
+  --muted: #78847C;
+  --gold: #D3A82E;
+  --line: #E5E1D5;
+}
+
 body {
   margin: 0;
-  background: #F7F5EF;
-  color: #424951;
+  padding: 24px;
+  background: var(--background);
+  color: #405448;
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.7;
 }
 
 .page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1440px;
+  min-height: calc(100vh - 48px);
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--paper);
+}
+
+/* AKVARELOVÉ POZADÍ */
+
+.watercolor {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* HLAVIČKA */
+
+header {
+  height: 105px;
+  padding: 25px 9%;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 43px;
+  line-height: .9;
+  font-style: italic;
+  color: #285d59;
+  letter-spacing: -2px;
+}
+
+/* OBSAH */
+
+.content {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
-  padding: 55px 24px 80px;
+  padding: 35px 24px 85px;
 }
 
-.intro { text-align: center; margin-bottom: 42px; }
+/* ÚVOD: NADPIS A TEXT V JEDNOM SLOUPCI */
 
-.brand {
-  color: #A9B9A0;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  margin-bottom: 18px;
+header.intro {
+  height: auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 48px;
 }
 
-h1 {
-  color: #526B58;
+.intro h1 {
+  width: 100%;
+  color: var(--teal);
   font-family: Georgia, serif;
-  font-size: clamp(36px, 7vw, 52px);
+  font-size: clamp(42px, 6vw, 58px);
   font-weight: 400;
   line-height: 1.15;
-  margin: 0 0 18px;
+  margin: 0 0 20px;
 }
 
 .intro p {
-  max-width: 520px;
+  display: block;
+  width: 100%;
+  max-width: 540px;
   margin: 0 auto;
-  color: #69716D;
+  color: #52665C;
   font-size: 16px;
+  line-height: 1.8;
 }
 
-.progress-area { margin-bottom: 30px; }
+/* POSTUP */
+
+.progress-area {
+  margin-bottom: 32px;
+}
 
 .progress-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 10px;
-  color: #69716D;
+  margin-bottom: 11px;
+  color: #78847C;
   font-size: 13px;
 }
 
 .progress-heading strong {
-  color: #526B58;
+  color: var(--teal);
   font-weight: 600;
 }
 
 .progress-track {
   width: 100%;
-  height: 7px;
-  background: #E5E4DC;
+  height: 5px;
+  background: #E5E1D5;
   border-radius: 20px;
   overflow: hidden;
 }
@@ -77,45 +148,49 @@ h1 {
 .progress-fill {
   width: 0%;
   height: 100%;
-  background: #A9B9A0;
+  background: var(--turquoise);
   border-radius: 20px;
   transition: width 0.4s ease;
 }
 
+/* ZASTAVENÍ */
+
 .steps {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .step {
   position: relative;
-  background: #FFFFFF;
-  border: 1px solid #E8E6DE;
-  border-radius: 16px;
+  background: rgba(255, 253, 247, 0.91);
+  border: 1px solid #E8E3D8;
+  border-radius: 12px;
   overflow: hidden;
   transition: opacity 0.3s ease, border-color 0.3s ease;
 }
 
-.step.active { border-color: #B8C8B2; }
+.step.active {
+  border-color: #A8C9C1;
+}
 
 .step.locked {
-  opacity: 0.55;
-  background: #F0EFE9;
+  opacity: 0.58;
+  background: rgba(240, 237, 228, 0.9);
 }
 
 .step.done {
-  background: #E9EEE5;
-  border: 1px solid #D8E1D3;
+  background: rgba(231, 239, 232, 0.94);
+  border: 1px solid #C9DCD1;
   opacity: 1;
 }
 
 .step-header {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 17px;
   width: 100%;
-  padding: 20px;
+  padding: 21px 24px;
   border: none;
   background: transparent;
   color: inherit;
@@ -124,80 +199,104 @@ h1 {
   font: inherit;
 }
 
-.step-header:disabled { cursor: default; }
+.step-header:disabled {
+  cursor: default;
+}
 
 .step-number {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 38px;
-  width: 38px;
-  height: 38px;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: #E9EEE5;
-  color: #526B58;
-  font-size: 15px;
-  font-weight: 700;
+  background: #E3EFEB;
+  color: var(--teal);
+  font-family: Georgia, serif;
+  font-size: 17px;
 }
 
 .step.locked .step-number {
-  background: #E5E3DC;
+  background: #E7E4DA;
   color: #96968F;
 }
 
 .step.done .step-number {
-  background: #A9B9A0;
-  color: #FFFFFF;
+  background: var(--turquoise);
+  color: white;
 }
 
-.step-info { flex: 1; min-width: 0; }
+.step-info {
+  flex: 1;
+  min-width: 0;
+}
 
 .step-title {
   display: block;
-  color: #526B58;
+  color: var(--teal);
   font-family: Georgia, serif;
-  font-size: 20px;
+  font-size: 21px;
   line-height: 1.3;
 }
 
 .step-status {
   display: block;
-  margin-top: 4px;
+  margin-top: 5px;
   color: #92978F;
   font-size: 12px;
 }
 
-.step.open .step-status { display: none; }
+.step.open .step-status {
+  display: none;
+}
 
 .step-content {
   display: none;
-  padding: 0 24px 30px 73px;
+  padding: 0 30px 32px 81px;
 }
 
-.step.open .step-content { display: block; }
+.step.open .step-content {
+  display: block;
+}
 
 .step-content p {
   margin: 0 0 17px;
   font-size: 15px;
   line-height: 1.85;
+  color: #52665C;
 }
 
 .step-content p strong {
-  color: #526B58;
+  color: var(--teal);
   font-weight: 700;
 }
 
-.travel-panel, .task-panel { animation: appear 0.35s ease; }
-.task-panel { display: none; }
-.task-panel.visible { display: block; }
-.travel-panel.hidden { display: none; }
+.travel-panel,
+.task-panel {
+  animation: appear 0.35s ease;
+}
+
+.task-panel {
+  display: none;
+}
+
+.task-panel.visible {
+  display: block;
+}
+
+.travel-panel.hidden {
+  display: none;
+}
+
+/* TLAČÍTKA */
 
 .button-row {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  margin-top: 42px;
+  margin-top: 38px;
   padding-top: 2px;
 }
 
@@ -206,12 +305,12 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-height: 48px;
-  padding: 13px 22px;
-  border: none;
-  border-radius: 30px;
-  background: #71866F;
-  color: #FFFFFF;
+  min-height: 49px;
+  padding: 13px 23px;
+  border: 1px solid var(--turquoise);
+  border-radius: 4px;
+  background: var(--turquoise);
+  color: #FFFDF5;
   font-family: inherit;
   font-size: 14px;
   line-height: 1.5;
@@ -220,8 +319,16 @@ h1 {
 }
 
 .action-button:hover {
-  background: #5E745C;
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
   transform: translateY(-1px);
+}
+
+.action-button:focus-visible,
+.step-header:focus-visible,
+.back-button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
 }
 
 .action-button .arrow {
@@ -230,41 +337,52 @@ h1 {
   font-weight: 400;
 }
 
-.final-button { font-weight: 700; }
+.final-button {
+  font-weight: 700;
+}
+
+/* ZPĚT */
 
 .back-button {
   display: none;
   position: absolute;
-  top: 17px;
+  top: 16px;
   right: 18px;
   z-index: 2;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid #DCE3D8;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #C8DCD5;
   border-radius: 50%;
-  background: #F7F8F4;
-  color: #71866F;
-  font-family: inherit;
+  background: #F2F7F2;
+  color: var(--teal);
+  font-family: Georgia, serif;
   font-size: 23px;
   line-height: 1;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease;
 }
 
-.step.open .back-button { display: inline-flex; }
+.step.open .back-button {
+  display: inline-flex;
+}
 
 .back-button:hover {
-  background: #E9EEE5;
-  color: #526B58;
+  background: #E3EFEB;
 }
 
-.step.open .step-header { padding-right: 76px; }
+.step.open .step-header {
+  padding-right: 75px;
+}
 
 .step.done .step-header,
 .step.done .step-content,
-.step.done .back-button { display: none; }
+.step.done .back-button {
+  display: none;
+}
+
+/* PRVNÍ ZASTAVENÍ */
 
 .bubble-description {
   position: relative;
@@ -276,7 +394,7 @@ h1 {
 
 .bubble-word {
   display: inline-block;
-  color: #526B58;
+  color: var(--teal);
   font-family: Georgia, serif;
   font-size: 19px;
   font-style: italic;
@@ -296,14 +414,14 @@ h1 {
   gap: 15px;
   min-height: 68px;
   margin: 8px 0 23px;
-  color: #A9B9A0;
+  color: var(--turquoise);
 }
 
 .bubble-cloud span {
   display: block;
-  border: 1.5px solid #A9B9A0;
+  border: 1.5px solid #69AAA0;
   border-radius: 50%;
-  background: rgba(169, 185, 160, 0.08);
+  background: rgba(22, 142, 135, 0.07);
 }
 
 .bubble-cloud span:nth-child(1) { width: 13px; height: 13px; transform: translateY(10px); }
@@ -316,7 +434,7 @@ h1 {
 .bubble-ending {
   max-width: 390px;
   margin: 20px auto 23px !important;
-  color: #526B58;
+  color: var(--teal);
   font-family: Georgia, serif;
   font-size: 18px !important;
   font-style: italic;
@@ -325,12 +443,14 @@ h1 {
 
 .bubble-pause {
   margin: 30px 0 0 !important;
-  color: #526B58;
+  color: var(--teal);
   font-family: Georgia, serif;
   font-size: 19px !important;
   font-style: italic;
   text-align: center;
 }
+
+/* DRUHÉ ZASTAVENÍ */
 
 .dialogue {
   margin: 20px 0 23px;
@@ -339,7 +459,7 @@ h1 {
 
 .dialogue p {
   margin: 0 !important;
-  color: #526B58;
+  color: var(--teal);
   font-family: Georgia, serif;
   font-size: 17px !important;
   line-height: 1.8 !important;
@@ -356,7 +476,7 @@ h1 {
   display: block;
   max-width: 88%;
   margin: 12px 0 0 auto;
-  color: #788875;
+  color: #788E83;
   text-align: right;
   font-style: italic;
 }
@@ -365,13 +485,15 @@ h1 {
   width: 42px;
   height: 1px;
   margin: 16px auto 0;
-  background: #C6B58D;
+  background: var(--gold);
   transform: rotate(-12deg);
 }
 
+/* TŘETÍ ZASTAVENÍ */
+
 .pause-line {
   margin: 30px 0 34px !important;
-  color: #526B58;
+  color: var(--teal);
   font-family: Georgia, serif;
   font-size: 27px !important;
   font-weight: 400;
@@ -380,11 +502,12 @@ h1 {
   text-align: center;
 }
 
-.pause-line::before, .pause-line::after {
+.pause-line::before,
+.pause-line::after {
   content: "·";
   display: inline-block;
   padding: 0 12px;
-  color: #A9B9A0;
+  color: var(--gold);
   font-family: Arial, sans-serif;
   font-size: 18px;
   vertical-align: middle;
@@ -399,21 +522,25 @@ h1 {
 
 .pause-ending {
   margin-top: 30px !important;
-  color: #788875;
+  color: #788E83;
   font-family: Georgia, serif;
   font-size: 19px !important;
   font-style: italic;
   text-align: right;
 }
 
+/* ODMĚNY */
+
 .reward-content {
   display: none;
-  padding: 30px 24px;
+  padding: 34px 24px;
   text-align: center;
   animation: appear 0.6s ease;
 }
 
-.step.done .reward-content { display: block; }
+.step.done .reward-content {
+  display: block;
+}
 
 .reward-symbol {
   display: flex;
@@ -421,16 +548,23 @@ h1 {
   justify-content: center;
   width: 66px;
   height: 66px;
-  margin: 0 auto 17px;
+  margin: 0 auto 18px;
   border-radius: 50%;
-  background: #FFFFFF;
-  font-size: 32px;
+  background: rgba(22, 142, 135, 0.08);
+  color: var(--teal);
+}
+
+.reward-symbol svg {
+  display: block;
+  width: 39px;
+  height: 39px;
+  overflow: visible;
 }
 
 .reward-label {
   display: block;
-  margin-bottom: 7px;
-  color: #84947F;
+  margin-bottom: 8px;
+  color: #849B8C;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2.5px;
@@ -439,9 +573,9 @@ h1 {
 
 .reward-title {
   display: block;
-  color: #526B58;
+  color: var(--teal);
   font-family: Georgia, serif;
-  font-size: 21px;
+  font-size: 22px;
   line-height: 1.4;
 }
 
@@ -454,34 +588,38 @@ h1 {
   line-height: 1.7;
 }
 
+/* ZÁVĚR */
+
 .finished {
   display: none;
   margin-top: 55px;
-  padding: 46px 32px;
-  border: 1px solid #435A49;
-  border-radius: 20px;
-  background: #526B58;
+  padding: 48px 36px;
+  border: 1px solid #285D59;
+  border-radius: 12px;
+  background: var(--teal);
   text-align: center;
   animation: appear 0.8s ease;
-  box-shadow: 0 12px 30px rgba(54, 73, 58, 0.12);
+  box-shadow: 0 12px 30px rgba(40, 93, 89, 0.10);
 }
 
-.finished.visible { display: block; }
+.finished.visible {
+  display: block;
+}
 
 .finished::before {
   content: "";
   display: block;
-  width: 55px;
+  width: 65px;
   height: 2px;
-  margin: 0 auto 25px;
-  background: #C6B58D;
+  margin: 0 auto 26px;
+  background: var(--gold);
 }
 
 .finished h2 {
   margin: 0 0 22px;
-  color: #F7F5EF;
+  color: #F8F5EB;
   font-family: Georgia, serif;
-  font-size: 31px;
+  font-size: 32px;
   font-weight: 400;
   line-height: 1.35;
 }
@@ -500,35 +638,21 @@ h1 {
   display: none;
   max-width: 600px;
   margin: 18px auto 0;
-  padding: 20px 25px 35px;
+  padding: 28px 25px 35px;
   background: transparent;
   text-align: center;
   animation: appear 0.6s ease;
 }
 
-.feedback-section.visible { display: block; }
-
-.feedback-transition {
-  margin: 0 auto 24px;
-  color: #BDAF8D;
-  font-family: Georgia, serif;
-  font-size: 25px;
-  font-weight: 400;
-  line-height: 1;
-  opacity: 0.8;
-  animation: gentleDown 2.5s ease-in-out infinite;
-}
-
-@keyframes gentleDown {
-  0%, 100% { transform: translateY(0); opacity: 0.55; }
-  50% { transform: translateY(5px); opacity: 0.9; }
+.feedback-section.visible {
+  display: block;
 }
 
 .feedback-section h2 {
   margin: 0 0 12px;
-  color: #526B58;
+  color: var(--teal);
   font-family: Georgia, serif;
-  font-size: 25px;
+  font-size: 27px;
   font-weight: 400;
   line-height: 1.4;
 }
@@ -540,25 +664,19 @@ h1 {
   margin: 0 auto 22px;
 }
 
-.feedback-dot {
-  color: #A9B9A0;
-  font-family: Georgia, serif;
-  font-size: 38px;
-  line-height: 1;
-  margin-bottom: 12px;
-}
-
 .feedback-form {
   display: none;
   animation: appear 0.4s ease;
 }
 
-.feedback-form.visible { display: block; }
+.feedback-form.visible {
+  display: block;
+}
 
 .feedback-form label {
   display: block;
   margin: 24px 0 10px;
-  color: #526B58;
+  color: var(--teal);
   font-size: 14px;
   font-weight: 700;
   text-align: left;
@@ -570,13 +688,18 @@ h1 {
   min-height: 120px;
   padding: 14px;
   border: 1px solid #D8D2C5;
-  border-radius: 12px;
-  background: #FDFCFA;
-  color: #424951;
+  border-radius: 4px;
+  background: #FFFDF8;
+  color: #405448;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 14px;
   line-height: 1.6;
   resize: vertical;
+}
+
+.feedback-form textarea:focus {
+  outline: 2px solid #168E87;
+  outline-offset: 2px;
 }
 
 .feedback-anonymous {
@@ -590,50 +713,301 @@ h1 {
   animation: appear 0.5s ease;
 }
 
-.feedback-thanks.visible { display: block; }
-
-.feedback-thanks .thanks-symbol {
-  margin: 10px 0 18px;
-  font-size: 45px;
+.feedback-thanks.visible {
+  display: block;
 }
+
+.thanks-symbol {
+  width: 60px;
+  height: 60px;
+  margin: 10px auto 18px;
+  color: var(--turquoise);
+}
+
+.thanks-symbol svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ANIMACE */
 
 @keyframes appear {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@media (max-width: 520px) {
-  .page { padding: 38px 18px 60px; }
-  .step-header { padding: 17px; }
-  .step-content { padding: 0 18px 28px 70px; }
-  .step-title { font-size: 18px; }
-  .reward-content { padding: 26px 18px; }
-  .bubble-word { font-size: 17px; }
-  .bubble-cloud { gap: 11px; min-height: 58px; }
-  .bubble-cloud span:nth-child(4) { width: 31px; height: 31px; }
-  .dialogue p { font-size: 16px !important; }
-  .pause-line { margin: 25px 0 29px !important; font-size: 24px !important; }
-  .pause-line.second { font-size: 21px !important; }
-  .button-row { margin-top: 38px; }
-  .action-button { min-height: 48px; }
+/* TABLET */
+
+@media (min-width: 601px) and (max-width: 1050px) {
+  header {
+    padding: 25px 7%;
+  }
+
+  .content {
+    padding-top: 40px;
+  }
+}
+
+/* MOBIL */
+
+@media (max-width: 600px) {
+  body {
+    padding: 0;
+  }
+
+  .page {
+    min-height: 100vh;
+    border-radius: 0;
+  }
+
+  header {
+    height: 120px;
+    padding: 30px 8%;
+  }
+
+  .logo {
+    font-size: 38px;
+  }
+
+  .content {
+    padding: 25px 7% 60px;
+  }
+
+  header.intro {
+    height: auto;
+    padding: 0;
+    margin-bottom: 37px;
+  }
+
+  .intro h1 {
+    font-size: clamp(38px, 10vw, 48px);
+    margin-bottom: 17px;
+  }
+
+  .intro p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .progress-area {
+    margin-bottom: 26px;
+  }
+
+  .step {
+    border-radius: 10px;
+  }
+
+  .step-header {
+    padding: 17px;
+    gap: 13px;
+  }
+
+  .step-number {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .step-title {
+    font-size: 18px;
+  }
+
+  .step-content {
+    padding: 0 18px 28px;
+  }
+
+  .step-content p {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .step.open .step-header {
+    padding-right: 65px;
+  }
+
   .back-button {
     top: 13px;
     right: 13px;
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
   }
-  .step.open .step-header { padding-right: 68px; }
-  .finished { margin-top: 42px; padding: 36px 22px; }
-  .finished h2 { font-size: 27px; }
-  .feedback-section { padding: 18px 18px 28px; }
+
+  .button-row {
+    margin-top: 32px;
+  }
+
+  .action-button {
+    width: 100%;
+    min-height: 49px;
+    padding: 13px 16px;
+    font-size: 13px;
+  }
+
+  .reward-content {
+    padding: 27px 18px;
+  }
+
+  .reward-title {
+    font-size: 20px;
+  }
+
+  .bubble-word {
+    font-size: 17px;
+  }
+
+  .bubble-cloud {
+    gap: 11px;
+    min-height: 58px;
+  }
+
+  .bubble-cloud span:nth-child(4) {
+    width: 31px;
+    height: 31px;
+  }
+
+  .dialogue p {
+    font-size: 16px !important;
+  }
+
+  .pause-line {
+    margin: 25px 0 29px !important;
+    font-size: 24px !important;
+  }
+
+  .pause-line.second {
+    font-size: 21px !important;
+  }
+
+  .finished {
+    margin-top: 42px;
+    padding: 36px 22px;
+    border-radius: 10px;
+  }
+
+  .finished h2 {
+    font-size: 27px;
+  }
+
+  .finished p {
+    font-size: 14px;
+  }
+
+  .feedback-section {
+    padding: 25px 8px 28px;
+  }
+
+  .feedback-section h2 {
+    font-size: 24px;
+  }
+
+  .feedback-form label {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 </style>
 </head>
+
 <body>
 <main class="page">
 
+<svg
+  class="watercolor"
+  viewBox="0 0 1440 1800"
+  preserveAspectRatio="xMidYMin slice"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="watercolorTexture" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.012"
+        numOctaves="3"
+        seed="8"
+        result="noise"
+      />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="30"
+      />
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+
+    <radialGradient id="turquoise">
+      <stop offset="0" stop-color="#168E87" stop-opacity=".25"/>
+      <stop offset=".6" stop-color="#168E87" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#168E87" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="deepTeal">
+      <stop offset="0" stop-color="#285D59" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#285D59" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="yellow">
+      <stop offset="0" stop-color="#D3A82E" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#D3A82E" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="paleTurquoise">
+      <stop offset="0" stop-color="#7adbd0" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#7adbd0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g filter="url(#watercolorTexture)">
+    <ellipse cx="1450" cy="90" rx="230" ry="180" fill="url(#turquoise)"/>
+    <ellipse cx="1350" cy="140" rx="170" ry="150" fill="url(#deepTeal)"/>
+    <ellipse cx="1250" cy="50" rx="180" ry="150" fill="url(#paleTurquoise)"/>
+
+    <ellipse cx="-55" cy="1590" rx="250" ry="220" fill="url(#turquoise)"/>
+    <ellipse cx="80" cy="1650" rx="170" ry="150" fill="url(#deepTeal)"/>
+
+    <ellipse cx="1480" cy="1730" rx="230" ry="180" fill="url(#turquoise)"/>
+    <ellipse cx="1320" cy="1690" rx="180" ry="150" fill="url(#yellow)"/>
+  </g>
+
+  <g fill="none" stroke-linecap="round">
+    <path d="M1180 0 C1270 35 1350 95 1470 125"
+          stroke="#28a99f" stroke-width="45" opacity=".12"/>
+    <path d="M1280 0 C1360 20 1400 70 1470 80"
+          stroke="#f0c64c" stroke-width="25" opacity=".18"/>
+    <path d="M-50 1500 C70 1450 150 1610 270 1670"
+          stroke="#238f89" stroke-width="38" opacity=".15"/>
+    <path d="M1330 1600 C1400 1550 1460 1610 1510 1570"
+          stroke="#39bdb2" stroke-width="32" opacity=".16"/>
+  </g>
+
+  <g fill="#258d85" opacity=".2">
+    <circle cx="1370" cy="210" r="8"/>
+    <circle cx="1280" cy="115" r="5"/>
+    <circle cx="1430" cy="340" r="9"/>
+    <circle cx="80" cy="1550" r="7"/>
+    <circle cx="220" cy="1660" r="5"/>
+    <circle cx="1330" cy="1670" r="6"/>
+  </g>
+</svg>
+
+<header>
+  <div class="logo">Kousek<br>jinam</div>
+</header>
+
+<div class="content">
+
 <header class="intro">
-  <div class="brand">KOUSEK JINAM</div>
   <h1>Tři zastavení</h1>
   <p>
     Užij si úkoly, které tě na chvíli vytrhnou z každodenního shonu. Každé další zastavení se otevře až po dokončení toho předchozího.
@@ -668,7 +1042,8 @@ h1 {
       <p><strong>Vyjdi ven.</strong> V tuto chvíli už jsi na trase. Vyhlédni si nejbližší strom v okolí.</p>
       <p>Teď na chvíli <strong>zpomal.</strong> Zhluboka se nadechni a pomalu vydechni. Nech za sebou všechny myšlenky na to, co musíš udělat, co tě čeká nebo co právě řešíš.</p>
       <p><strong>Zapusť kořeny.</strong> Vnímej místo, kde právě jsi. Nikam nespěchej. Teď máš chvíli jen pro sebe.</p>
-      <p>Až budeš připravený, otevři první úkol.</p>
+      <p>Až budeš připraven, otevři první úkol.</p>
+
       <div class="button-row">
         <button class="action-button" onclick="arriveAtStep(1)">Jsem připraven na první úkol. <span class="arrow">→</span></button>
       </div>
@@ -677,13 +1052,16 @@ h1 {
     <div class="task-panel" id="task1">
       <p>Teď si představ, že vedle stromu, na který se díváš, roste ještě jeden. Úplně nový. <strong>Tvůj vlastní.</strong></p>
       <p>Jen jednu věc bude mít jinou. Místo listí nebo jehličí mu v koruně rostou bubliny. <strong>Spousta bublin.</strong></p>
+
       <div class="bubble-cloud" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
+
       <p class="bubble-description">Některé pomalu <span class="bubble-word">stoupají</span> k nebi. Jiné cestou <span class="bubble-word">prasknou</span>. Další se <span class="bubble-word">třpytí</span> na slunci. Některé jsou maličké, jiné obrovské. Každá je trochu jiná.</p>
       <p class="bubble-ending">Dej prostor své fantazii a vytvoř si v představách ten nejkrásnější strom bublin, jaký dokážeš.</p>
       <p>Tady se meze nekladou. Všechno je jen na tobě.</p>
       <p class="bubble-pause">Už to bublá?</p>
+
       <div class="button-row">
         <button class="action-button" onclick="completeStep(1)">Můj strom je hotový. <span class="arrow">→</span></button>
       </div>
@@ -691,7 +1069,16 @@ h1 {
   </div>
 
   <div class="reward-content">
-    <div class="reward-symbol">🫧</div>
+    <div class="reward-symbol" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="13" stroke="#168E87" stroke-width="1.5"/>
+        <circle cx="15" cy="12" r="5" stroke="#168E87" stroke-width="1.5"/>
+        <circle cx="34" cy="13" r="3" stroke="#D3A82E" stroke-width="1.5"/>
+        <circle cx="37" cy="31" r="5" stroke="#168E87" stroke-width="1.5"/>
+        <circle cx="12" cy="34" r="2.5" fill="#D3A82E"/>
+        <path d="M20 24c2-5 8-5 9 0 1 4-5 8-5 8s-6-4-4-8Z" stroke="#285D59" stroke-width="1.3"/>
+      </svg>
+    </div>
     <span class="reward-label">Tvůj první poklad</span>
     <span class="reward-title">Bublina představivosti</span>
   </div>
@@ -714,6 +1101,7 @@ h1 {
       <p>Chvíli se tam usaď. Dopřej si pohodlí a nikam nespěchej.</p>
       <p>Zkus na chvíli ztišit okolní svět a obrátit pozornost k sobě.</p>
       <p>Až budeš připravený, otevři druhý úkol.</p>
+
       <div class="button-row">
         <button class="action-button" onclick="arriveAtStep(2)">Jsem připraven. <span class="arrow">→</span></button>
       </div>
@@ -721,6 +1109,7 @@ h1 {
 
     <div class="task-panel" id="task2">
       <p class="task-instruction">Tohle zastavení patří jednomu rozhovoru.</p>
+
       <div class="dialogue">
         <p>
           <span class="voice-one">Popovídej si s někým, s kým potřebuješ mluvit.</span>
@@ -728,8 +1117,10 @@ h1 {
         </p>
         <div class="dialogue-mark" aria-hidden="true"></div>
       </div>
+
       <p>Řekni mu všechno, co potřebuješ. Co tě trápí, co tě těší a co zůstalo nevyřčené. <strong>Nic si nenechávej pro sebe.</strong></p>
       <p>Vyříkejte si to.</p>
+
       <div class="button-row">
         <button class="action-button" onclick="completeStep(2)">Řekl jsem vše, co potřebuji. <span class="arrow">→</span></button>
       </div>
@@ -737,7 +1128,12 @@ h1 {
   </div>
 
   <div class="reward-content">
-    <div class="reward-symbol">❤️</div>
+    <div class="reward-symbol" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none">
+        <path d="M24 39S7 29 7 17c0-6 8-10 14-3l3 4 3-4c6-7 14-3 14 3 0 12-17 22-17 22Z" stroke="#168E87" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M14 24c3 2 5 2 8 0 3-2 5-2 8 0" stroke="#D3A82E" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </div>
     <span class="reward-label">Tvůj druhý poklad</span>
     <span class="reward-title">Otisk, který zůstává</span>
   </div>
@@ -758,6 +1154,7 @@ h1 {
     <div class="travel-panel" id="travel3">
       <p>Najdi si v okolí místo, které tě něčím zaujme. Může být úplně obyčejné. Důležité je, aby tě něčím přitahovalo.</p>
       <p>Vydej se k němu a chvíli tam pobuď.</p>
+
       <div class="button-row">
         <button class="action-button" onclick="arriveAtStep(3)">Jsem na správném místě. <span class="arrow">→</span></button>
       </div>
@@ -771,6 +1168,7 @@ h1 {
       <p>Pokud zazvoní telefon, nevezmeš ho. Je to tvůj čas. Vezmi si ho, kolik potřebuješ.</p>
       <p>A užij si klid.</p>
       <p class="pause-ending">Tady a teď je.</p>
+
       <div class="button-row">
         <button class="action-button final-button" onclick="completeStep(3)">Chci si tenhle okamžik uchovat.</button>
       </div>
@@ -778,7 +1176,15 @@ h1 {
   </div>
 
   <div class="reward-content">
-    <div class="reward-symbol">🌿</div>
+    <div class="reward-symbol" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none">
+        <path d="M24 39V10" stroke="#285D59" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M24 22C13 22 10 15 10 10c9 0 14 4 14 12Z" stroke="#168E87" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M24 29c0-9 5-14 15-14 0 8-5 14-15 14Z" stroke="#168E87" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M15 39h18" stroke="#D3A82E" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
     <span class="reward-label">Tvůj třetí poklad</span>
     <span class="reward-title">Chvilka, která patřila tobě</span>
 
@@ -795,7 +1201,7 @@ h1 {
 <section class="finished" id="finished">
   <h2>Kousek jinam. Do sebe.</h2>
   <p>
-    Jsi na konci.  Snad sis všiml něčeho,
+    Jsi na konci. Snad sis všiml něčeho,
     co ti jindy uniká. Možná ses na chvíli zastavil u myšlenek,
     na které v běžném dni nezbývá čas.
     <br><br>
@@ -807,13 +1213,9 @@ h1 {
   </p>
 </section>
 
-<!-- ZPĚTNÁ VAZBA -->
 <section class="feedback-section" id="feedback">
 
-  <div class="feedback-transition" aria-hidden="true">↓</div>
-
   <div id="feedbackInvitation">
-    <div class="feedback-dot" aria-hidden="true">·</div>
     <h2>Ještě mi prosím dej zpětnou vazbu</h2>
     <p>
       Budu ráda, když mi napíšeš pár slov o své zkušenosti.
@@ -829,7 +1231,7 @@ h1 {
   <div class="feedback-form" id="feedbackForm">
     <h2>Jaká byla tvoje výprava?</h2>
     <p>
-     Napiš mi, co se ti líbilo i co by šlo udělat lépe.
+      Napiš mi, co se ti líbilo i co by šlo udělat lépe.
     </p>
 
     <label for="feedbackText">Co mi chceš vzkázat?</label>
@@ -850,7 +1252,14 @@ h1 {
   </div>
 
   <div class="feedback-thanks" id="feedbackThanks">
-    <div class="thanks-symbol">🌱</div>
+    <div class="thanks-symbol" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none">
+        <path d="M24 40V20" stroke="#285D59" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M24 27C13 27 10 20 10 14c9 0 14 4 14 13Z" stroke="#168E87" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M24 33c0-9 5-14 15-14 0 8-5 14-15 14Z" stroke="#168E87" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M15 40h18" stroke="#D3A82E" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
     <h2>Děkuju za tvůj čas!</h2>
     <p>
       Tvoje zpětná vazba pro mě hodně znamená.
@@ -860,6 +1269,7 @@ h1 {
 
 </section>
 
+</div>
 </main>
 
 <script>
@@ -941,7 +1351,6 @@ function completeStep(number) {
 
   currentPhase = "done";
 
-  // Po prvním a druhém úkolu zobrazíme následující zastavení.
   if (completed < 3) {
     const next = number + 1;
     const nextStep = document.getElementById("step" + next);
@@ -957,10 +1366,6 @@ function completeStep(number) {
       block: "center"
     });
   }
-
-  // Po třetím úkolu se stránka automaticky neposouvá.
-  // Návštěvník zůstane u třetího pokladu.
-  // Závěr se zobrazí až po kliknutí na tlačítko.
 }
 
 function showFinale() {
@@ -971,7 +1376,6 @@ function showFinale() {
   finale.classList.add("visible");
   document.getElementById("feedback").classList.add("visible");
 
-  // Posun na začátek zeleného závěru.
   finale.scrollIntoView({
     behavior: "smooth",
     block: "start"
