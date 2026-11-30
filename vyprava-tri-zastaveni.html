@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F8F5EB">
 <title>Tři zastavení | Kousek jinam</title>
 
-<!-- FAVICON: kurzívní K v kruhu -->
+<!-- FAVICON -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23285D59'/%3E%3Ctext x='32' y='48' text-anchor='middle' font-family='Georgia,serif' font-size='52' font-style='italic' fill='%23F8F5EB'%3EK%3C/text%3E%3C/svg%3E">
 
 <style>
@@ -58,7 +58,7 @@ body {
   pointer-events: none;
 }
 
-/* HLAVIČKA A ODKAZ NA HOMEPAGE */
+/* HLAVIČKA A LOGO */
 
 .site-header {
   height: 105px;
@@ -69,7 +69,7 @@ body {
 
 .logo-link {
   display: inline-block;
-  color: #285d59;
+  color: #285D59;
   text-decoration: none;
   transition: opacity 0.2s ease;
 }
@@ -84,12 +84,41 @@ body {
 }
 
 .logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--teal);
   font-family: Georgia, serif;
   font-size: 43px;
-  line-height: .9;
-  font-style: italic;
-  color: #285d59;
+  line-height: .95;
   letter-spacing: -2px;
+  text-decoration: none;
+}
+
+.logo-main {
+  font-style: normal;
+}
+
+.logo-sub {
+  display: flex;
+  align-items: center;
+  margin-left: 30px;
+  font-size: .88em;
+  font-style: italic;
+  font-weight: normal;
+  letter-spacing: -1.7px;
+  white-space: nowrap;
+}
+
+.logo-dot {
+  display: inline-block;
+  flex: 0 0 5px;
+  width: 5px;
+  height: 5px;
+  margin-left: 5px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #C5A15A;
 }
 
 /* OBSAH */
@@ -103,7 +132,7 @@ body {
   padding: 35px 24px 85px;
 }
 
-/* ÚVOD: NADPIS A TEXT V JEDNOM SLOUPCI */
+/* ÚVOD */
 
 header.intro {
   height: auto;
@@ -548,7 +577,7 @@ header.intro {
   text-align: right;
 }
 
-/* TYPOGRAFICKÉ ZVÝRAZNĚNÍ DŮLEŽITÉ VĚTY */
+/* TYPOGRAFICKÉ ZVÝRAZNĚNÍ */
 
 .highlight-sentence {
   display: block;
@@ -801,6 +830,17 @@ header.intro {
     font-size: 38px;
   }
 
+  .logo-sub {
+    margin-left: 27px;
+  }
+
+  .logo-dot {
+    flex-basis: 4px;
+    width: 4px;
+    height: 4px;
+    margin-left: 4px;
+  }
+
   .content {
     padding: 25px 7% 60px;
   }
@@ -1038,11 +1078,14 @@ header.intro {
   </g>
 </svg>
 
-<!-- KLIKNUTELNÉ LOGO VEDOUCÍ NA HOMEPAGE -->
+<!-- KLIKNUTELNÉ LOGO -->
 
 <header class="site-header">
   <a class="logo-link" href="index.html" aria-label="Kousek jinam, úvodní stránka">
-    <div class="logo">Kousek<br>jinam</div>
+    <div class="logo">
+      <span class="logo-main">Kousek</span>
+      <span class="logo-sub">jinam<span class="logo-dot"></span></span>
+    </div>
   </a>
 </header>
 
