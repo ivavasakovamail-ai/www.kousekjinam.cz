@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
@@ -6,6 +7,7 @@
   <title>Kousek jinam</title>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23285D59'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FFD21F'/%3E%3C/svg%3E">
+
   <style>
     * {
       box-sizing: border-box;
@@ -40,23 +42,25 @@
       pointer-events: none;
     }
 
+    /* Logo samostatně nad kartou */
     header {
-      height: 105px;
-      padding: 25px 9%;
+      width: 86%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 0 22px;
       display: flex;
       align-items: center;
     }
 
-    /* Logo Kousek jinam */
     .logo {
       display: inline-flex;
       flex-direction: column;
       align-items: flex-start;
       color: #285d59;
       font-family: Georgia, serif;
-      font-size: 39px;
+      font-size: 30px;
       line-height: .95;
-      letter-spacing: -1.8px;
+      letter-spacing: -1.4px;
       text-decoration: none;
     }
 
@@ -67,7 +71,7 @@
     .logo-sub {
       display: flex;
       align-items: center;
-      margin-left: 27px;
+      margin-left: 21px;
       font-size: .88em;
       font-style: italic;
       font-weight: normal;
@@ -87,13 +91,24 @@
     }
 
     main {
-      padding: 35px 9% 35px;
+      padding: 0 7% 55px;
+    }
+
+    /* Karta začíná až pod logem */
+    .content-card {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 54px 6%;
+      border-radius: 24px;
+      background: rgba(255, 253, 248, .92);
+      box-shadow: 0 12px 38px rgba(40, 70, 60, .06);
     }
 
     .hero {
       display: grid;
       grid-template-columns: .95fr 1.05fr;
-      gap: 80px;
+      gap: 68px;
       align-items: center;
     }
 
@@ -121,7 +136,8 @@
     }
 
     .intro {
-      max-width: 510px;
+      width: 100%;
+      max-width: none;
       padding-top: 0;
     }
 
@@ -169,18 +185,24 @@
       }
     }
 
+    /* Tablet */
     @media (min-width: 601px) and (max-width: 1050px) {
       header {
-        padding: 25px 7%;
+        width: 86%;
+        padding: 25px 0 20px;
       }
 
       main {
-        padding: 40px 7% 35px;
+        padding: 0 7% 45px;
+      }
+
+      .content-card {
+        padding: 42px 5%;
       }
 
       .hero {
         grid-template-columns: 1fr 1fr;
-        gap: 45px;
+        gap: 38px;
       }
 
       .hero-title {
@@ -192,6 +214,7 @@
       }
     }
 
+    /* Mobil */
     @media (max-width: 600px) {
       body {
         padding: 0;
@@ -203,16 +226,16 @@
       }
 
       header {
-        height: 120px;
-        padding: 30px 8%;
+        width: 84%;
+        padding: 25px 0 19px;
       }
 
       .logo {
-        font-size: 35px;
+        font-size: 27px;
       }
 
       .logo-sub {
-        margin-left: 24px;
+        margin-left: 18px;
       }
 
       .logo-dot {
@@ -224,12 +247,17 @@
       }
 
       main {
-        padding: 45px 8% 50px;
+        padding: 0 6% 40px;
+      }
+
+      .content-card {
+        padding: 34px 7%;
+        border-radius: 18px;
       }
 
       .hero {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 28px;
       }
 
       .hero-title {
@@ -238,11 +266,7 @@
       }
 
       .divider {
-        margin-top: 25px;
-      }
-
-      .intro {
-        padding-top: 0;
+        margin-top: 22px;
       }
 
       .intro p {
@@ -260,6 +284,7 @@
 <body>
   <div class="page">
 
+    <!-- Akvarelové pozadí -->
     <svg
       class="watercolor"
       viewBox="0 0 1440 1100"
@@ -382,6 +407,7 @@
       </g>
     </svg>
 
+    <!-- Logo samostatně nad kartou -->
     <header>
       <a class="logo" href="index.html" aria-label="Kousek jinam – úvodní stránka">
         <span class="logo-main">Kousek</span>
@@ -391,41 +417,46 @@
       </a>
     </header>
 
+    <!-- Karta s hlavním obsahem -->
     <main>
-      <section class="hero">
+      <div class="content-card">
+        <section class="hero">
 
-        <div>
-          <h1 class="hero-title">
-            Kousek jinam.<br>
-            <em>Blíž k sobě.</em>
-          </h1>
+          <!-- Levý sloupec: nadpis -->
+          <div>
+            <h1 class="hero-title">
+              Kousek jinam.<br>
+              <em>Blíž k sobě.</em>
+            </h1>
 
-          <div class="divider"></div>
-        </div>
+            <div class="divider"></div>
+          </div>
 
-        <div class="intro">
-          <p>
-            Máš <strong>deset minut</strong> a chceš pro sebe udělat něco víc než si dát další kávu a zase se podívat do telefonu? <strong>Vydej se ven</strong>. Na chvíli opusť kancelář, domov nebo místo, kde právě jsi.
-          </p>
+          <!-- Pravý sloupec: text -->
+          <div class="intro">
+            <p>
+              Máš <strong>deset minut</strong> a chceš pro sebe udělat něco víc než si dát další kávu a zase se podívat do telefonu? <strong>Vydej se ven</strong>. Na chvíli opusť kancelář, domov nebo místo, kde právě jsi.
+            </p>
 
-          <p>
-            Čeká tě <strong>krátká řízená procházka se třemi zastaveními a jednoduchými úkoly</strong>. Díky nim se rozhlédneš kolem sebe, zapojíš fantazii, zpomalíš a <strong>obrátíš pozornost k sobě.</strong> Každé zastavení ti nabídne trochu jiný pohled na svět i na sebe samotného.
-          </p>
+            <p>
+              Čeká tě <strong>krátká řízená procházka se třemi zastaveními a jednoduchými úkoly</strong>. Díky nim se rozhlédneš kolem sebe, zapojíš fantazii, zpomalíš a <strong>obrátíš pozornost k sobě.</strong> Každé zastavení ti nabídne trochu jiný pohled na svět i na sebe samotného.
+            </p>
 
-          <p>
-            <strong>Nic s sebou nepotřebuješ</strong>. Jen sebe a pár minut času.
-          </p>
+            <p>
+              <strong>Nic s sebou nepotřebuješ</strong>. Jen sebe a pár minut času.
+            </p>
 
-          <p>
-            Nechce se ti? Chápu. Ale kdo zůstane sedět, nic nezažije.
-          </p>
+            <p>
+              Nechce se ti? Chápu. Ale kdo zůstane sedět, nic nezažije.
+            </p>
 
-          <a class="cta" href="instrukce.html">
-            Vydat se kousek jinam →
-          </a>
-        </div>
+            <a class="cta" href="instrukce.html">
+              Vydat se kousek jinam →
+            </a>
+          </div>
 
-      </section>
+        </section>
+      </div>
     </main>
 
   </div>
