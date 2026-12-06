@@ -1093,9 +1093,7 @@ header.intro {
 </main>
 
 <script>
-// SEM VLOŽ URL NASAZENÉ GOOGLE APPS SCRIPT WEBOVÉ APLIKACE.
-// Adresa musí končit /exec.
-const GOOGLE_SCRIPT_URL = "SEM_VLOŽ_ADRESU_SKRIPTU";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlJ9o0YEzuNe92Ymo3y23IggHKvomLTSUYxlvXea8Qdpqx4jset7ycx2v--qx0E87E/exec";
 
 let completed = 0;
 let currentStep = 1;
@@ -1201,7 +1199,6 @@ function openFeedback() {
   });
 }
 
-// Přijímáme potvrzení pouze od vytvořeného iframe.
 let feedbackFrame = null;
 let feedbackTimeout = null;
 
@@ -1264,12 +1261,8 @@ function submitFeedback() {
     return;
   }
 
-  if (
-    !GOOGLE_SCRIPT_URL ||
-    GOOGLE_SCRIPT_URL === "SEM_VLOŽ_ADRESU_SKRIPTU" ||
-    !GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")
-  ) {
-    alert("Ještě není nastavená adresa pro odesílání zpětné vazby.");
+  if (!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
+    alert("Adresa pro odesílání zpětné vazby není správně nastavena.");
     return;
   }
 
@@ -1297,7 +1290,6 @@ function submitFeedback() {
   messageInput.name = "message";
   messageInput.value = message;
 
-  // Skryté pole pro jednoduchou ochranu proti automatickému spamu.
   const websiteInput = document.createElement("input");
   websiteInput.type = "text";
   websiteInput.name = "website";
@@ -1309,7 +1301,6 @@ function submitFeedback() {
   form.appendChild(websiteInput);
   document.body.appendChild(form);
 
-  // Pokud se potvrzení nevrátí, zobrazíme chybu místo falešného poděkování.
   feedbackTimeout = setTimeout(function() {
     showFeedbackError();
   }, 20000);
