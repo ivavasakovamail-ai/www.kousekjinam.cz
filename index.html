@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
@@ -88,18 +89,17 @@
     }
 
     main {
-      padding: 35px 9% 35px;
+      padding: 35px 9% 55px;
     }
 
+    /* Nadpis a text pod sebou */
     .hero {
-      display: grid;
-      grid-template-columns: .95fr 1.05fr;
-      gap: 80px;
-      align-items: center;
+      display: block;
+      width: 100%;
     }
 
     .hero-title {
-      max-width: 570px;
+      max-width: 100%;
       font-family: Georgia, serif;
       font-size: clamp(48px, 5.4vw, 78px);
       line-height: 1.08;
@@ -118,11 +118,14 @@
       width: 90px;
       height: 2px;
       margin-top: 30px;
+      margin-bottom: 35px;
       background: #d4ae42;
     }
 
+    /* Text využívá celou dostupnou šířku */
     .intro {
-      max-width: 510px;
+      width: 100%;
+      max-width: none;
       padding-top: 0;
     }
 
@@ -165,8 +168,17 @@
         min-height: calc(100vh - 48px);
       }
 
-      .hero {
-        min-height: 390px;
+      main {
+        padding-top: 55px;
+        padding-bottom: 65px;
+      }
+
+      .hero-title {
+        font-size: clamp(58px, 5.4vw, 78px);
+      }
+
+      .intro p {
+        font-size: 19px;
       }
     }
 
@@ -176,12 +188,7 @@
       }
 
       main {
-        padding: 40px 7% 35px;
-      }
-
-      .hero {
-        grid-template-columns: 1fr 1fr;
-        gap: 45px;
+        padding: 40px 7% 50px;
       }
 
       .hero-title {
@@ -189,7 +196,7 @@
       }
 
       .intro p {
-        font-size: 16px;
+        font-size: 17px;
       }
     }
 
@@ -225,12 +232,7 @@
       }
 
       main {
-        padding: 45px 8% 50px;
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 40px;
+        padding: 35px 8% 50px;
       }
 
       .hero-title {
@@ -240,10 +242,7 @@
 
       .divider {
         margin-top: 25px;
-      }
-
-      .intro {
-        padding-top: 0;
+        margin-bottom: 28px;
       }
 
       .intro p {
@@ -395,14 +394,12 @@
     <main>
       <section class="hero">
 
-        <div>
-          <h1 class="hero-title">
-            Kousek jinam.<br>
-            <em>Blíž k sobě.</em>
-          </h1>
+        <h1 class="hero-title">
+          Kousek jinam.<br>
+          <em>Blíž k sobě.</em>
+        </h1>
 
-          <div class="divider"></div>
-        </div>
+        <div class="divider"></div>
 
         <div class="intro">
           <p>
