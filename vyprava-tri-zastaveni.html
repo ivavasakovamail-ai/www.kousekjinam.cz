@@ -10,9 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23285D59'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FFD21F'/%3E%3C/svg%3E">
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 :root {
   --paper: #F8F5EB;
@@ -74,9 +72,7 @@ body {
   transition: opacity 0.2s ease;
 }
 
-.logo-link:hover {
-  opacity: 0.75;
-}
+.logo-link:hover { opacity: 0.75; }
 
 .logo-link:focus-visible {
   outline: 2px solid var(--gold);
@@ -95,9 +91,7 @@ body {
   text-decoration: none;
 }
 
-.logo-main {
-  font-style: normal;
-}
+.logo-main { font-style: normal; }
 
 .logo-sub {
   display: flex;
@@ -163,9 +157,7 @@ header.intro {
   line-height: 1.8;
 }
 
-.progress-area {
-  margin-bottom: 32px;
-}
+.progress-area { margin-bottom: 32px; }
 
 .progress-heading {
   display: flex;
@@ -245,9 +237,7 @@ header.intro {
   font: inherit;
 }
 
-.step-header:disabled {
-  cursor: default;
-}
+.step-header:disabled { cursor: default; }
 
 .step.active .step-header {
   min-height: 82px;
@@ -258,9 +248,7 @@ header.intro {
   transition: background 0.2s ease;
 }
 
-.step.active .step-header:hover {
-  background: var(--teal-dark);
-}
+.step.active .step-header:hover { background: var(--teal-dark); }
 
 .step.active .step-number {
   background: rgba(255, 255, 255, 0.2);
@@ -268,9 +256,7 @@ header.intro {
   border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
-.step.active .step-title {
-  color: white;
-}
+.step.active .step-title { color: white; }
 
 .step.active .step-status {
   display: block;
@@ -299,9 +285,7 @@ header.intro {
   background: rgba(255, 255, 255, 0.14);
 }
 
-.step.active.open .step-header::after {
-  display: none;
-}
+.step.active.open .step-header::after { display: none; }
 
 .step-number {
   display: flex;
@@ -327,10 +311,7 @@ header.intro {
   color: white;
 }
 
-.step-info {
-  flex: 1;
-  min-width: 0;
-}
+.step-info { flex: 1; min-width: 0; }
 
 .step-title {
   display: block;
@@ -347,20 +328,11 @@ header.intro {
   font-size: 12px;
 }
 
-.step.open .step-status {
-  display: none;
-}
+.step.open .step-status { display: none; }
 
-/* Horní odsazení textu */
+.step-content { display: none; padding: 24px 30px 32px 81px; }
 
-.step-content {
-  display: none;
-  padding: 24px 30px 32px 81px;
-}
-
-.step.open .step-content {
-  display: block;
-}
+.step.open .step-content { display: block; }
 
 .step-content p {
   margin: 0 0 17px;
@@ -369,27 +341,13 @@ header.intro {
   color: #52665C;
 }
 
-.step-content p strong {
-  color: var(--teal);
-  font-weight: 700;
-}
+.step-content p strong { color: var(--teal); font-weight: 700; }
 
-.travel-panel,
-.task-panel {
-  animation: appear 0.35s ease;
-}
+.travel-panel, .task-panel { animation: appear 0.35s ease; }
 
-.task-panel {
-  display: none;
-}
-
-.task-panel.visible {
-  display: block;
-}
-
-.travel-panel.hidden {
-  display: none;
-}
+.task-panel { display: none; }
+.task-panel.visible { display: block; }
+.travel-panel.hidden { display: none; }
 
 .button-row {
   display: flex;
@@ -424,6 +382,12 @@ header.intro {
   transform: translateY(-1px);
 }
 
+.action-button:disabled {
+  opacity: .65;
+  cursor: wait;
+  transform: none;
+}
+
 .action-button:focus-visible,
 .step-header:focus-visible,
 .back-button:focus-visible {
@@ -431,15 +395,8 @@ header.intro {
   outline-offset: 4px;
 }
 
-.action-button .arrow {
-  font-size: 18px;
-  line-height: 1;
-  font-weight: 400;
-}
-
-.final-button {
-  font-weight: 400;
-}
+.action-button .arrow { font-size: 18px; line-height: 1; font-weight: 400; }
+.final-button { font-weight: 400; }
 
 .back-button {
   display: none;
@@ -462,23 +419,13 @@ header.intro {
   transition: background 0.2s ease;
 }
 
-.step.open .back-button {
-  display: inline-flex;
-}
-
-.back-button:hover {
-  background: #E3EFEB;
-}
-
-.step.open .step-header {
-  padding-right: 75px;
-}
+.step.open .back-button { display: inline-flex; }
+.back-button:hover { background: #E3EFEB; }
+.step.open .step-header { padding-right: 75px; }
 
 .step.done .step-header,
 .step.done .step-content,
-.step.done .back-button {
-  display: none;
-}
+.step.done .back-button { display: none; }
 
 .bubble-description {
   position: relative;
@@ -497,21 +444,10 @@ header.intro {
   padding: 0 2px;
 }
 
-.bubble-word:nth-child(1) {
-  transform: translateY(-5px) rotate(-5deg);
-}
-
-.bubble-word:nth-child(2) {
-  transform: translateY(5px) rotate(3deg);
-}
-
-.bubble-word:nth-child(3) {
-  transform: translateY(-3px) rotate(5deg);
-}
-
-.bubble-word:nth-child(4) {
-  transform: translateY(4px) rotate(-3deg);
-}
+.bubble-word:nth-child(1) { transform: translateY(-5px) rotate(-5deg); }
+.bubble-word:nth-child(2) { transform: translateY(5px) rotate(3deg); }
+.bubble-word:nth-child(3) { transform: translateY(-3px) rotate(5deg); }
+.bubble-word:nth-child(4) { transform: translateY(4px) rotate(-3deg); }
 
 .bubble-cloud {
   position: relative;
@@ -531,41 +467,12 @@ header.intro {
   background: rgba(22, 142, 135, 0.07);
 }
 
-.bubble-cloud span:nth-child(1) {
-  width: 13px;
-  height: 13px;
-  transform: translateY(10px);
-}
-
-.bubble-cloud span:nth-child(2) {
-  width: 29px;
-  height: 29px;
-  transform: translateY(-8px);
-}
-
-.bubble-cloud span:nth-child(3) {
-  width: 17px;
-  height: 17px;
-  transform: translateY(13px);
-}
-
-.bubble-cloud span:nth-child(4) {
-  width: 39px;
-  height: 39px;
-  transform: translateY(-5px);
-}
-
-.bubble-cloud span:nth-child(5) {
-  width: 10px;
-  height: 10px;
-  transform: translateY(15px);
-}
-
-.bubble-cloud span:nth-child(6) {
-  width: 22px;
-  height: 22px;
-  transform: translateY(-15px);
-}
+.bubble-cloud span:nth-child(1) { width: 13px; height: 13px; transform: translateY(10px); }
+.bubble-cloud span:nth-child(2) { width: 29px; height: 29px; transform: translateY(-8px); }
+.bubble-cloud span:nth-child(3) { width: 17px; height: 17px; transform: translateY(13px); }
+.bubble-cloud span:nth-child(4) { width: 39px; height: 39px; transform: translateY(-5px); }
+.bubble-cloud span:nth-child(5) { width: 10px; height: 10px; transform: translateY(15px); }
+.bubble-cloud span:nth-child(6) { width: 22px; height: 22px; transform: translateY(-15px); }
 
 .bubble-ending {
   max-width: 390px;
@@ -586,10 +493,7 @@ header.intro {
   text-align: center;
 }
 
-.dialogue {
-  margin: 20px 0 23px;
-  padding: 4px 0;
-}
+.dialogue { margin: 20px 0 23px; padding: 4px 0; }
 
 .dialogue p {
   margin: 0 !important;
@@ -634,8 +538,7 @@ header.intro {
   text-align: center;
 }
 
-.pause-line::before,
-.pause-line::after {
+.pause-line::before, .pause-line::after {
   content: "·";
   display: inline-block;
   padding: 0 12px;
@@ -672,16 +575,8 @@ header.intro {
   text-align: center;
 }
 
-.reward-content {
-  display: none;
-  padding: 34px 24px;
-  text-align: center;
-  animation: appear 0.6s ease;
-}
-
-.step.done .reward-content {
-  display: block;
-}
+.reward-content { display: none; padding: 34px 24px; text-align: center; animation: appear 0.6s ease; }
+.step.done .reward-content { display: block; }
 
 .reward-symbol {
   display: flex;
@@ -695,12 +590,7 @@ header.intro {
   color: var(--teal);
 }
 
-.reward-symbol svg {
-  display: block;
-  width: 39px;
-  height: 39px;
-  overflow: visible;
-}
+.reward-symbol svg { display: block; width: 39px; height: 39px; overflow: visible; }
 
 .reward-label {
   display: block;
@@ -741,9 +631,7 @@ header.intro {
   box-shadow: 0 12px 30px rgba(40, 93, 89, 0.10);
 }
 
-.finished.visible {
-  display: block;
-}
+.finished.visible { display: block; }
 
 .finished::before {
   content: "";
@@ -781,9 +669,7 @@ header.intro {
   animation: appear 0.6s ease;
 }
 
-.feedback-section.visible {
-  display: block;
-}
+.feedback-section.visible { display: block; }
 
 .feedback-section h2 {
   margin: 0 0 12px;
@@ -801,14 +687,8 @@ header.intro {
   margin: 0 auto 22px;
 }
 
-.feedback-form {
-  display: none;
-  animation: appear 0.4s ease;
-}
-
-.feedback-form.visible {
-  display: block;
-}
+.feedback-form { display: none; animation: appear 0.4s ease; }
+.feedback-form.visible { display: block; }
 
 .feedback-form label {
   display: block;
@@ -845,14 +725,8 @@ header.intro {
   font-size: 12px !important;
 }
 
-.feedback-thanks {
-  display: none;
-  animation: appear 0.5s ease;
-}
-
-.feedback-thanks.visible {
-  display: block;
-}
+.feedback-thanks { display: none; animation: appear 0.5s ease; }
+.feedback-thanks.visible { display: block; }
 
 .thanks-symbol {
   width: 60px;
@@ -861,236 +735,63 @@ header.intro {
   color: var(--turquoise);
 }
 
-.thanks-symbol svg {
-  width: 100%;
-  height: 100%;
-}
+.thanks-symbol svg { width: 100%; height: 100%; }
 
 @keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (min-width: 601px) and (max-width: 1050px) {
-  .site-header {
-    width: 86%;
-    padding: 25px 0 20px;
-  }
-
-  .content {
-    width: 86%;
-    padding: 42px 5%;
-  }
+  .site-header { width: 86%; padding: 25px 0 20px; }
+  .content { width: 86%; padding: 42px 5%; }
 }
 
 @media (max-width: 600px) {
-  body {
-    padding: 0;
-  }
-
-  .page {
-    min-height: 100vh;
-    border-radius: 0;
-  }
-
-  .site-header {
-    width: 84%;
-    height: auto;
-    padding: 25px 0 19px;
-  }
-
-  .logo {
-    font-size: 27px;
-  }
-
-  .logo-sub {
-    margin-left: 18px;
-  }
-
-  .logo-dot {
-    flex-basis: 4px;
-    width: 4px;
-    height: 4px;
-    margin-left: 4px;
-    margin-top: 4px;
-  }
-
-  .content {
-    width: 88%;
-    margin: 0 auto 40px;
-    padding: 34px 7%;
-    border-radius: 18px;
-  }
-
-  header.intro {
-    height: auto;
-    padding: 0;
-    margin-bottom: 37px;
-  }
-
-  .intro h1 {
-    font-size: clamp(38px, 10vw, 48px);
-    margin-bottom: 17px;
-  }
-
-  .intro p {
-    font-size: 15px;
-    line-height: 1.8;
-  }
-
-  .progress-area {
-    margin-bottom: 26px;
-  }
-
-  .step {
-    border-radius: 10px;
-  }
-
-  .step-header {
-    padding: 17px;
-    gap: 13px;
-  }
-
-  .step-number {
-    flex-basis: 36px;
-    width: 36px;
-    height: 36px;
-    font-size: 16px;
-  }
-
-  .step-title {
-    font-size: 18px;
-  }
-
-  /* Horní odsazení textu na mobilu */
-
-  .step-content {
-    padding: 20px 18px 28px;
-  }
-
-  .step-content p {
-    font-size: 14px;
-    line-height: 1.85;
-  }
-
-  .step.open .step-header {
-    padding-right: 65px;
-  }
-
-  .back-button {
-    top: 13px;
-    right: 13px;
-    width: 38px;
-    height: 38px;
-  }
-
-  .step.active .step-header {
-    min-height: 76px;
-    padding: 16px;
-    gap: 10px;
-  }
-
-  .step.active .step-header::after {
-    padding: 7px 9px;
-    font-size: 11px;
-  }
-
-  .step.active .step-title {
-    font-size: 17px;
-  }
-
-  .step.active .step-status {
-    font-size: 11px;
-  }
-
-  .button-row {
-    margin-top: 32px;
-  }
-
-  .action-button {
-    width: 100%;
-    min-height: 49px;
-    padding: 13px 16px;
-    font-size: 13px;
-  }
-
-  .reward-content {
-    padding: 27px 18px;
-  }
-
-  .reward-title {
-    font-size: 20px;
-  }
-
-  .bubble-word {
-    font-size: 17px;
-  }
-
-  .bubble-cloud {
-    gap: 11px;
-    min-height: 58px;
-  }
-
-  .bubble-cloud span:nth-child(4) {
-    width: 31px;
-    height: 31px;
-  }
-
-  .dialogue p {
-    font-size: 16px !important;
-  }
-
-  .pause-line {
-    margin: 25px 0 29px !important;
-    font-size: 24px !important;
-  }
-
-  .pause-line.second {
-    font-size: 21px !important;
-  }
-
-  .highlight-sentence {
-    margin: 22px 0 20px;
-    font-size: 19px;
-  }
-
-  .finished {
-    margin-top: 42px;
-    padding: 36px 22px;
-    border-radius: 10px;
-  }
-
-  .finished h2 {
-    font-size: 27px;
-  }
-
-  .finished p {
-    font-size: 14px;
-  }
-
-  .feedback-section {
-    padding: 25px 8px 28px;
-  }
-
-  .feedback-section h2 {
-    font-size: 24px;
-  }
-
-  .feedback-form label {
-    text-align: left;
-  }
+  body { padding: 0; }
+  .page { min-height: 100vh; border-radius: 0; }
+  .site-header { width: 84%; height: auto; padding: 25px 0 19px; }
+  .logo { font-size: 27px; }
+  .logo-sub { margin-left: 18px; }
+  .logo-dot { flex-basis: 4px; width: 4px; height: 4px; margin-left: 4px; margin-top: 4px; }
+  .content { width: 88%; margin: 0 auto 40px; padding: 34px 7%; border-radius: 18px; }
+  header.intro { height: auto; padding: 0; margin-bottom: 37px; }
+  .intro h1 { font-size: clamp(38px, 10vw, 48px); margin-bottom: 17px; }
+  .intro p { font-size: 15px; line-height: 1.8; }
+  .progress-area { margin-bottom: 26px; }
+  .step { border-radius: 10px; }
+  .step-header { padding: 17px; gap: 13px; }
+  .step-number { flex-basis: 36px; width: 36px; height: 36px; font-size: 16px; }
+  .step-title { font-size: 18px; }
+  .step-content { padding: 20px 18px 28px; }
+  .step-content p { font-size: 14px; line-height: 1.85; }
+  .step.open .step-header { padding-right: 65px; }
+  .back-button { top: 13px; right: 13px; width: 38px; height: 38px; }
+  .step.active .step-header { min-height: 76px; padding: 16px; gap: 10px; }
+  .step.active .step-header::after { padding: 7px 9px; font-size: 11px; }
+  .step.active .step-title { font-size: 17px; }
+  .step.active .step-status { font-size: 11px; }
+  .button-row { margin-top: 32px; }
+  .action-button { width: 100%; min-height: 49px; padding: 13px 16px; font-size: 13px; }
+  .reward-content { padding: 27px 18px; }
+  .reward-title { font-size: 20px; }
+  .bubble-word { font-size: 17px; }
+  .bubble-cloud { gap: 11px; min-height: 58px; }
+  .bubble-cloud span:nth-child(4) { width: 31px; height: 31px; }
+  .dialogue p { font-size: 16px !important; }
+  .pause-line { margin: 25px 0 29px !important; font-size: 24px !important; }
+  .pause-line.second { font-size: 21px !important; }
+  .highlight-sentence { margin: 22px 0 20px; font-size: 19px; }
+  .finished { margin-top: 42px; padding: 36px 22px; border-radius: 10px; }
+  .finished h2 { font-size: 27px; }
+  .finished p { font-size: 14px; }
+  .feedback-section { padding: 25px 8px 28px; }
+  .feedback-section h2 { font-size: 24px; }
+  .feedback-form label { text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -1103,75 +804,46 @@ header.intro {
 <body>
 <main class="page">
 
-<svg
-  class="watercolor"
-  viewBox="0 0 1440 1800"
-  preserveAspectRatio="xMidYMin slice"
-  xmlns="http://www.w3.org/2000/svg"
-  aria-hidden="true"
->
+<svg class="watercolor" viewBox="0 0 1440 1800" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <filter id="watercolorTexture" x="-30%" y="-30%" width="160%" height="160%">
-      <feTurbulence
-        type="fractalNoise"
-        baseFrequency="0.012"
-        numOctaves="3"
-        seed="8"
-        result="noise"
-      />
-      <feDisplacementMap
-        in="SourceGraphic"
-        in2="noise"
-        scale="30"
-      />
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="8" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="30"/>
       <feGaussianBlur stdDeviation="13"/>
     </filter>
-
     <radialGradient id="turquoise">
       <stop offset="0" stop-color="#168E87" stop-opacity=".25"/>
       <stop offset=".6" stop-color="#168E87" stop-opacity=".12"/>
       <stop offset="1" stop-color="#168E87" stop-opacity="0"/>
     </radialGradient>
-
     <radialGradient id="deepTeal">
       <stop offset="0" stop-color="#285D59" stop-opacity=".20"/>
       <stop offset="1" stop-color="#285D59" stop-opacity="0"/>
     </radialGradient>
-
     <radialGradient id="yellow">
       <stop offset="0" stop-color="#D3A82E" stop-opacity=".17"/>
       <stop offset="1" stop-color="#D3A82E" stop-opacity="0"/>
     </radialGradient>
-
     <radialGradient id="paleTurquoise">
       <stop offset="0" stop-color="#7adbd0" stop-opacity=".65"/>
       <stop offset="1" stop-color="#7adbd0" stop-opacity="0"/>
     </radialGradient>
   </defs>
-
   <g filter="url(#watercolorTexture)">
     <ellipse cx="1450" cy="90" rx="230" ry="180" fill="url(#turquoise)"/>
     <ellipse cx="1350" cy="140" rx="170" ry="150" fill="url(#deepTeal)"/>
     <ellipse cx="1250" cy="50" rx="180" ry="150" fill="url(#paleTurquoise)"/>
-
     <ellipse cx="-55" cy="1590" rx="250" ry="220" fill="url(#turquoise)"/>
     <ellipse cx="80" cy="1650" rx="170" ry="150" fill="url(#deepTeal)"/>
-
     <ellipse cx="1480" cy="1730" rx="230" ry="180" fill="url(#turquoise)"/>
     <ellipse cx="1320" cy="1690" rx="180" ry="150" fill="url(#yellow)"/>
   </g>
-
   <g fill="none" stroke-linecap="round">
-    <path d="M1180 0 C1270 35 1350 95 1470 125"
-          stroke="#28a99f" stroke-width="45" opacity=".12"/>
-    <path d="M1280 0 C1360 20 1400 70 1470 80"
-          stroke="#f0c64c" stroke-width="25" opacity=".18"/>
-    <path d="M-50 1500 C70 1450 150 1610 270 1670"
-          stroke="#238f89" stroke-width="38" opacity=".15"/>
-    <path d="M1330 1600 C1400 1550 1460 1610 1510 1570"
-          stroke="#39bdb2" stroke-width="32" opacity=".16"/>
+    <path d="M1180 0 C1270 35 1350 95 1470 125" stroke="#28a99f" stroke-width="45" opacity=".12"/>
+    <path d="M1280 0 C1360 20 1400 70 1470 80" stroke="#f0c64c" stroke-width="25" opacity=".18"/>
+    <path d="M-50 1500 C70 1450 150 1610 270 1670" stroke="#238f89" stroke-width="38" opacity=".15"/>
+    <path d="M1330 1600 C1400 1550 1460 1610 1510 1570" stroke="#39bdb2" stroke-width="32" opacity=".16"/>
   </g>
-
   <g fill="#258d85" opacity=".2">
     <circle cx="1370" cy="210" r="8"/>
     <circle cx="1280" cy="115" r="5"/>
@@ -1195,12 +867,8 @@ header.intro {
 
 <header class="intro">
   <h1>Tři zastavení</h1>
-  <p>
-    Užij si úkoly, které tě na chvíli vytrhnou z každodenního shonu.
-  </p>
-  <p>
-    Každé další zastavení se otevře až po dokončení toho předchozího.
-  </p>
+  <p>Užij si úkoly, které tě na chvíli vytrhnou z každodenního shonu.</p>
+  <p>Každé další zastavení se otevře až po dokončení toho předchozího.</p>
 </header>
 
 <section class="progress-area">
@@ -1223,43 +891,33 @@ header.intro {
       <span class="step-status" id="status1">Klikni a otevři toto zastavení</span>
     </span>
   </button>
-
   <button class="back-button" onclick="closeStep(1)" aria-label="Zpět na přehled zastavení" title="Zpět na přehled">↶</button>
-
   <div class="step-content">
     <div class="travel-panel" id="travel1">
-      <p><strong>Vyjdi ven.</strong> 
-        </p>
-<p>
-  V tuto chvíli už jsi na trase. Vyhlédni si nejbližší strom v okolí.</p>
+      <p><strong>Vyjdi ven.</strong></p>
+      <p>V tuto chvíli už jsi na trase. Vyhlédni si nejbližší strom v okolí.</p>
       <p>Teď na chvíli <strong>zpomal.</strong> Zhluboka se nadechni a pomalu vydechni. Nech za sebou všechny myšlenky na to, co musíš udělat, co tě čeká nebo co právě řešíš.</p>
       <p><strong>Zapusť kořeny.</strong> Vnímej místo, kde právě jsi. Nikam nespěchej. Teď máš chvíli jen pro sebe.</p>
       <p>Až budeš připravený, otevři první úkol.</p>
-
       <div class="button-row">
         <button class="action-button" onclick="arriveAtStep(1)">Jsem připraven na první úkol. <span class="arrow">→</span></button>
       </div>
     </div>
-
     <div class="task-panel" id="task1">
       <p>Teď si představ, že vedle stromu, na který se díváš, roste ještě jeden. Úplně nový. <strong>Tvůj vlastní.</strong></p>
       <p>Jen jednu věc bude mít jinou. Místo listí nebo jehličí mu v koruně rostou bubliny. <strong>Spousta bublin.</strong></p>
-
       <div class="bubble-cloud" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
-
       <p class="bubble-description">Některé pomalu <span class="bubble-word">stoupají</span> k nebi. Jiné cestou <span class="bubble-word">prasknou</span>. Další se <span class="bubble-word">třpytí</span> na slunci. Některé jsou maličké, jiné obrovské. Každá je trochu jiná.</p>
       <p class="bubble-ending">Dej prostor své fantazii a vytvoř si v představách ten nejkrásnější strom bublin, jaký dokážeš.</p>
       <p>Tady se meze nekladou. Všechno je jen na tobě.</p>
       <p class="bubble-pause">Už to bublá?</p>
-
       <div class="button-row">
         <button class="action-button" onclick="completeStep(1)">Mám dobubláno. Chci jít dál. <span class="arrow">→</span></button>
       </div>
     </div>
   </div>
-
   <div class="reward-content">
     <div class="reward-symbol" aria-hidden="true">
       <svg viewBox="0 0 48 48" fill="none">
@@ -1284,24 +942,19 @@ header.intro {
       <span class="step-status" id="status2">Zatím zamčeno</span>
     </span>
   </button>
-
   <button class="back-button" onclick="closeStep(2)" aria-label="Zpět na přehled zastavení" title="Zpět na přehled">↶</button>
-
   <div class="step-content">
     <div class="travel-panel" id="travel2">
       <p>Najdi si lavičku nebo jiné příjemné místo, kde se dá <strong>pohodlně sedět</strong>.</p>
       <p>Chvíli se tam usaď. Dopřej si pohodlí a nikam nespěchej.</p>
       <p>Zkus na chvíli <strong>ztišit okolní svět</strong> a obrátit pozornost k sobě.</p>
       <p>Až budeš připravený, otevři druhý úkol.</p>
-
       <div class="button-row">
         <button class="action-button" onclick="arriveAtStep(2)">Jsem připraven. <span class="arrow">→</span></button>
       </div>
     </div>
-
     <div class="task-panel" id="task2">
       <p class="task-instruction">Tohle zastavení patří jednomu rozhovoru.</p>
-
       <div class="dialogue">
         <p>
           <span class="voice-one">Popovídej si s někým, s kým potřebuješ mluvit.</span>
@@ -1309,16 +962,13 @@ header.intro {
         </p>
         <div class="dialogue-mark" aria-hidden="true"></div>
       </div>
-
       <p>Řekni mu všechno, co potřebuješ. Co tě trápí, co tě těší a co zůstalo nevyřčené. <strong>Nic si nenechávej pro sebe.</strong></p>
       <p>Vyříkejte si to.</p>
-
       <div class="button-row">
         <button class="action-button" onclick="completeStep(2)">Už jsme si vše řekli. <span class="arrow">→</span></button>
       </div>
     </div>
   </div>
-
   <div class="reward-content">
     <div class="reward-symbol" aria-hidden="true">
       <svg viewBox="0 0 48 48" fill="none">
@@ -1339,19 +989,15 @@ header.intro {
       <span class="step-status" id="status3">Zatím zamčeno</span>
     </span>
   </button>
-
   <button class="back-button" onclick="closeStep(3)" aria-label="Zpět na přehled zastavení" title="Zpět na přehled">↶</button>
-
   <div class="step-content">
     <div class="travel-panel" id="travel3">
       <p>Najdi si v okolí místo, které tě něčím zaujme. Může být úplně obyčejné. Důležité je, aby tě něčím <strong>přitahovalo.</strong></p>
       <p>Vydej se k němu a chvíli tam pobuď.</p>
-
       <div class="button-row">
         <button class="action-button" onclick="arriveAtStep(3)">Jsem na správném místě. <span class="arrow">→</span></button>
       </div>
     </div>
-
     <div class="task-panel" id="task3">
       <p>Došel jsi až sem. Teď už nemusíš nikam spěchat.</p>
       <p class="pause-line"><strong>Tady a teď.</strong></p>
@@ -1360,56 +1006,25 @@ header.intro {
       <p>Pokud zazvoní telefon, nevezmeš ho. Je to tvůj čas. Vezmi si ho, kolik potřebuješ.</p>
       <p>A užij si klid.</p>
       <p class="pause-ending">Tady a teď je.</p>
-
       <div class="button-row">
         <button class="action-button final-button" onclick="completeStep(3)">Svůj čas jsem si užil. <span class="arrow">→</span></button>
       </div>
     </div>
   </div>
-
   <div class="reward-content">
     <div class="reward-symbol" aria-hidden="true">
-      <!-- Upravený piktogram se třemi lístky -->
       <svg viewBox="0 0 48 48" fill="none">
-        <!-- Stonek -->
-        <path d="M24 40V9"
-              stroke="#285D59"
-              stroke-width="1.7"
-              stroke-linecap="round"/>
-
-        <!-- Horní lístek -->
-        <path d="M24 20C17 14 19 7 24 5C29 7 31 14 24 20Z"
-              stroke="#168E87"
-              stroke-width="1.6"
-              stroke-linejoin="round"/>
-
-        <!-- Levý lístek -->
-        <path d="M24 29C13 29 9 22 10 16C19 16 24 21 24 29Z"
-              stroke="#168E87"
-              stroke-width="1.6"
-              stroke-linejoin="round"/>
-
-        <!-- Pravý lístek -->
-        <path d="M24 34C24 25 29 19 39 19C39 27 34 34 24 34Z"
-              stroke="#168E87"
-              stroke-width="1.6"
-              stroke-linejoin="round"/>
-
-        <!-- Zem -->
-        <path d="M15 40H33"
-              stroke="#D3A82E"
-              stroke-width="1.5"
-              stroke-linecap="round"/>
+        <path d="M24 40V9" stroke="#285D59" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M24 20C17 14 19 7 24 5C29 7 31 14 24 20Z" stroke="#168E87" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M24 29C13 29 9 22 10 16C19 16 24 21 24 29Z" stroke="#168E87" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M24 34C24 25 29 19 39 19C39 27 34 34 24 34Z" stroke="#168E87" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M15 40H33" stroke="#D3A82E" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
     </div>
-
     <span class="reward-label">Tvůj třetí poklad</span>
     <span class="reward-title">Chvilka, která patřila tobě</span>
-
     <div class="button-row" style="justify-content:center;">
-      <button class="action-button" onclick="showFinale()">
-        Dokončit výpravu <span class="arrow">→</span>
-      </button>
+      <button class="action-button" onclick="showFinale()">Dokončit výpravu <span class="arrow">→</span></button>
     </div>
   </div>
 </article>
@@ -1432,41 +1047,29 @@ header.intro {
 </section>
 
 <section class="feedback-section" id="feedback">
-
   <div id="feedbackInvitation">
     <h2>Ještě mi prosím dej zpětnou vazbu</h2>
     <p>
       Budu ráda, když mi napíšeš pár slov o své zkušenosti.
       Pomůže mi to celou výpravu zase o kousek vylepšit.
     </p>
-
     <button class="action-button" onclick="openFeedback()">
-      Zanechat zpětnou vazbu
-      <span class="arrow">→</span>
+      Zanechat zpětnou vazbu <span class="arrow">→</span>
     </button>
   </div>
 
   <div class="feedback-form" id="feedbackForm">
     <h2>Jaká byla tvoje výprava?</h2>
-    <p>
-      Napiš mi, co se ti líbilo i co by šlo udělat lépe.
-    </p>
-
+    <p>Napiš mi, co se ti líbilo i co by šlo udělat lépe.</p>
     <label for="feedbackText">Co mi chceš vzkázat?</label>
-    <textarea
-      id="feedbackText"
-      rows="4"
-      placeholder="Tady máš prostor…"
-    ></textarea>
-
-    <p class="feedback-anonymous">
-      Zpětná vazba je anonymní.
-    </p>
-
-    <button class="action-button" onclick="submitFeedback()">
-      Odeslat
-      <span class="arrow">→</span>
+    <textarea id="feedbackText" rows="4" maxlength="5000" placeholder="Tady máš prostor…"></textarea>
+    <p class="feedback-anonymous">Zpětná vazba je anonymní.</p>
+    <button class="action-button" id="feedbackSubmitButton" onclick="submitFeedback()">
+      Odeslat <span class="arrow">→</span>
     </button>
+    <p id="feedbackError" role="alert" style="display:none;color:#A04438;margin-top:14px;">
+      Zprávu se nepodařilo odeslat. Zkus to prosím znovu.
+    </p>
   </div>
 
   <div class="feedback-thanks" id="feedbackThanks">
@@ -1484,13 +1087,16 @@ header.intro {
       Díky, že pomáháš posouvat další výpravy.
     </p>
   </div>
-
 </section>
 
 </div>
 </main>
 
 <script>
+// SEM VLOŽ URL NASAZENÉ GOOGLE APPS SCRIPT WEBOVÉ APLIKACE.
+// Adresa musí končit /exec.
+const GOOGLE_SCRIPT_URL = "SEM_VLOŽ_ADRESU_SKRIPTU";
+
 let completed = 0;
 let currentStep = 1;
 let currentPhase = "travel";
@@ -1511,10 +1117,7 @@ function openStep(number) {
   document.getElementById("travel" + number).classList.remove("hidden");
   document.getElementById("task" + number).classList.remove("visible");
 
-  step.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
+  step.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function closeStep(number) {
@@ -1522,20 +1125,15 @@ function closeStep(number) {
 
   const step = document.getElementById("step" + number);
   step.classList.remove("open");
-
   currentPhase = "travel";
 
-  step.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
+  step.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function arriveAtStep(number) {
   if (number !== completed + 1 || number !== currentStep) return;
 
   currentPhase = "task";
-
   document.getElementById("travel" + number).classList.add("hidden");
   document.getElementById("task" + number).classList.add("visible");
 
@@ -1555,7 +1153,6 @@ function completeStep(number) {
   completed++;
 
   const step = document.getElementById("step" + number);
-
   step.classList.remove("open", "active");
   step.classList.add("done");
 
@@ -1577,14 +1174,10 @@ function completeStep(number) {
     nextStep.classList.add("active");
 
     document.getElementById("header" + next).disabled = false;
-
     document.getElementById("status" + next).textContent =
       "Klikni a otevři toto zastavení";
 
-    nextStep.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
+    nextStep.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 }
 
@@ -1592,19 +1185,14 @@ function showFinale() {
   if (completed !== 3) return;
 
   const finale = document.getElementById("finished");
-
   finale.classList.add("visible");
   document.getElementById("feedback").classList.add("visible");
 
-  finale.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+  finale.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function openFeedback() {
   document.getElementById("feedbackInvitation").style.display = "none";
-
   document.getElementById("feedbackForm").classList.add("visible");
 
   document.getElementById("feedback").scrollIntoView({
@@ -1613,19 +1201,25 @@ function openFeedback() {
   });
 }
 
-function submitFeedback() {
-  const message = document.getElementById("feedbackText").value.trim();
+// Přijímáme potvrzení pouze od vytvořeného iframe.
+let feedbackFrame = null;
+let feedbackTimeout = null;
 
-  if (!message) {
-    alert("Napiš mi prosím alespoň pár slov.");
-    return;
+window.addEventListener("message", function(event) {
+  if (!feedbackFrame || event.source !== feedbackFrame.contentWindow) return;
+
+  if (event.data === "feedback-sent") {
+    clearTimeout(feedbackTimeout);
+    finishFeedback();
   }
 
-  // Zatím se zpětná vazba pouze vypíše do konzole.
-  // Pro skutečné ukládání je potřeba napojit formulář na službu.
+  if (event.data === "feedback-error") {
+    clearTimeout(feedbackTimeout);
+    showFeedbackError();
+  }
+});
 
-  console.log("Zpětná vazba:", message);
-
+function finishFeedback() {
   document.getElementById("feedbackForm").classList.remove("visible");
   document.getElementById("feedbackThanks").classList.add("visible");
 
@@ -1633,6 +1227,94 @@ function submitFeedback() {
     behavior: "smooth",
     block: "center"
   });
+
+  cleanupFeedbackFrame();
+}
+
+function showFeedbackError() {
+  const button = document.getElementById("feedbackSubmitButton");
+  const error = document.getElementById("feedbackError");
+
+  button.disabled = false;
+  button.innerHTML = 'Odeslat <span class="arrow">→</span>';
+  error.style.display = "block";
+
+  cleanupFeedbackFrame();
+}
+
+function cleanupFeedbackFrame() {
+  clearTimeout(feedbackTimeout);
+
+  if (feedbackFrame) {
+    feedbackFrame.remove();
+    feedbackFrame = null;
+  }
+
+  const oldForm = document.getElementById("feedbackSendingForm");
+  if (oldForm) oldForm.remove();
+}
+
+function submitFeedback() {
+  const message = document.getElementById("feedbackText").value.trim();
+  const button = document.getElementById("feedbackSubmitButton");
+  const error = document.getElementById("feedbackError");
+
+  if (!message) {
+    alert("Napiš mi prosím alespoň pár slov.");
+    return;
+  }
+
+  if (
+    !GOOGLE_SCRIPT_URL ||
+    GOOGLE_SCRIPT_URL === "SEM_VLOŽ_ADRESU_SKRIPTU" ||
+    !GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")
+  ) {
+    alert("Ještě není nastavená adresa pro odesílání zpětné vazby.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Odesílám…";
+  error.style.display = "none";
+
+  cleanupFeedbackFrame();
+
+  feedbackFrame = document.createElement("iframe");
+  feedbackFrame.name = "feedbackTarget";
+  feedbackFrame.style.display = "none";
+  feedbackFrame.title = "Odeslání zpětné vazby";
+  document.body.appendChild(feedbackFrame);
+
+  const form = document.createElement("form");
+  form.id = "feedbackSendingForm";
+  form.method = "POST";
+  form.action = GOOGLE_SCRIPT_URL;
+  form.target = feedbackFrame.name;
+  form.style.display = "none";
+
+  const messageInput = document.createElement("input");
+  messageInput.type = "hidden";
+  messageInput.name = "message";
+  messageInput.value = message;
+
+  // Skryté pole pro jednoduchou ochranu proti automatickému spamu.
+  const websiteInput = document.createElement("input");
+  websiteInput.type = "text";
+  websiteInput.name = "website";
+  websiteInput.value = "";
+  websiteInput.autocomplete = "off";
+  websiteInput.tabIndex = -1;
+
+  form.appendChild(messageInput);
+  form.appendChild(websiteInput);
+  document.body.appendChild(form);
+
+  // Pokud se potvrzení nevrátí, zobrazíme chybu místo falešného poděkování.
+  feedbackTimeout = setTimeout(function() {
+    showFeedbackError();
+  }, 20000);
+
+  form.submit();
 }
 </script>
 
