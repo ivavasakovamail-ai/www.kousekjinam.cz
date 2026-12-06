@@ -7,11 +7,13 @@
 <meta name="theme-color" content="#F8F5EB">
 <title>Tři zastavení | Kousek jinam</title>
 
-<!-- FAVICON -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23285D59'/%3E%3Ctext x='32' y='48' text-anchor='middle' font-family='Georgia,serif' font-size='52' font-style='italic' fill='%23F8F5EB'%3EK%3C/text%3E%3C/svg%3E">
+<!-- NOVÝ FAVICON -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23285D59'/%3E%3Cpath d='M18 14v36M18 32l25-18M18 32l26 18' fill='none' stroke='%23F8F5EB' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='49' cy='48' r='4' fill='%23D3A82E'/%3E%3C/svg%3E">
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 :root {
   --paper: #F8F5EB;
@@ -61,8 +63,11 @@ body {
 /* HLAVIČKA A LOGO */
 
 .site-header {
-  height: 105px;
-  padding: 25px 9%;
+  width: 86%;
+  max-width: 1180px;
+  height: auto;
+  margin: 0 auto;
+  padding: 28px 0 22px;
   display: flex;
   align-items: center;
 }
@@ -89,9 +94,9 @@ body {
   align-items: flex-start;
   color: var(--teal);
   font-family: Georgia, serif;
-  font-size: 43px;
+  font-size: 30px;
   line-height: .95;
-  letter-spacing: -2px;
+  letter-spacing: -1.4px;
   text-decoration: none;
 }
 
@@ -102,11 +107,11 @@ body {
 .logo-sub {
   display: flex;
   align-items: center;
-  margin-left: 30px;
+  margin-left: 21px;
   font-size: .88em;
   font-style: italic;
   font-weight: normal;
-  letter-spacing: -1.7px;
+  letter-spacing: -1.5px;
   white-space: nowrap;
 }
 
@@ -121,15 +126,18 @@ body {
   background: #C5A15A;
 }
 
-/* OBSAH */
+/* HLAVNÍ KARTA */
 
 .content {
   position: relative;
   z-index: 1;
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 35px 24px 85px;
+  width: 86%;
+  max-width: 1180px;
+  margin: 0 auto 55px;
+  padding: 54px 6%;
+  border-radius: 24px;
+  background: rgba(255, 253, 248, .92);
+  box-shadow: 0 12px 38px rgba(40, 70, 60, .06);
 }
 
 /* ÚVOD */
@@ -219,7 +227,10 @@ header.intro {
 }
 
 .step.active {
-  border-color: #A8C9C1;
+  border-color: var(--turquoise);
+  background: rgba(22, 142, 135, 0.06);
+  opacity: 1;
+  box-shadow: 0 4px 14px rgba(22, 142, 135, 0.08);
 }
 
 .step.locked {
@@ -249,6 +260,64 @@ header.intro {
 
 .step-header:disabled {
   cursor: default;
+}
+
+/* AKTIVNÍ ZASTAVENÍ – VÝRAZNÁ VÝZVA */
+
+.step.active .step-header {
+  min-height: 82px;
+  padding: 18px 24px;
+  background: var(--turquoise);
+  color: #FFFDF5;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.step.active .step-header:hover {
+  background: var(--teal-dark);
+}
+
+.step.active .step-number {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.step.active .step-title {
+  color: white;
+}
+
+.step.active .step-status {
+  display: block;
+  margin-top: 5px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12px;
+}
+
+.step.active .step-header::after {
+  content: "Otevřít  →";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 4px;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.step.active .step-header:hover::after {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Při otevření úkolu se výzva schová */
+
+.step.active.open .step-header::after {
+  display: none;
 }
 
 .step-number {
@@ -449,10 +518,21 @@ header.intro {
   padding: 0 2px;
 }
 
-.bubble-word:nth-child(1) { transform: translateY(-5px) rotate(-5deg); }
-.bubble-word:nth-child(2) { transform: translateY(5px) rotate(3deg); }
-.bubble-word:nth-child(3) { transform: translateY(-3px) rotate(5deg); }
-.bubble-word:nth-child(4) { transform: translateY(4px) rotate(-3deg); }
+.bubble-word:nth-child(1) {
+  transform: translateY(-5px) rotate(-5deg);
+}
+
+.bubble-word:nth-child(2) {
+  transform: translateY(5px) rotate(3deg);
+}
+
+.bubble-word:nth-child(3) {
+  transform: translateY(-3px) rotate(5deg);
+}
+
+.bubble-word:nth-child(4) {
+  transform: translateY(4px) rotate(-3deg);
+}
 
 .bubble-cloud {
   position: relative;
@@ -472,12 +552,41 @@ header.intro {
   background: rgba(22, 142, 135, 0.07);
 }
 
-.bubble-cloud span:nth-child(1) { width: 13px; height: 13px; transform: translateY(10px); }
-.bubble-cloud span:nth-child(2) { width: 29px; height: 29px; transform: translateY(-8px); }
-.bubble-cloud span:nth-child(3) { width: 17px; height: 17px; transform: translateY(13px); }
-.bubble-cloud span:nth-child(4) { width: 39px; height: 39px; transform: translateY(-5px); }
-.bubble-cloud span:nth-child(5) { width: 10px; height: 10px; transform: translateY(15px); }
-.bubble-cloud span:nth-child(6) { width: 22px; height: 22px; transform: translateY(-15px); }
+.bubble-cloud span:nth-child(1) {
+  width: 13px;
+  height: 13px;
+  transform: translateY(10px);
+}
+
+.bubble-cloud span:nth-child(2) {
+  width: 29px;
+  height: 29px;
+  transform: translateY(-8px);
+}
+
+.bubble-cloud span:nth-child(3) {
+  width: 17px;
+  height: 17px;
+  transform: translateY(13px);
+}
+
+.bubble-cloud span:nth-child(4) {
+  width: 39px;
+  height: 39px;
+  transform: translateY(-5px);
+}
+
+.bubble-cloud span:nth-child(5) {
+  width: 10px;
+  height: 10px;
+  transform: translateY(15px);
+}
+
+.bubble-cloud span:nth-child(6) {
+  width: 22px;
+  height: 22px;
+  transform: translateY(-15px);
+}
 
 .bubble-ending {
   max-width: 390px;
@@ -793,19 +902,27 @@ header.intro {
 /* ANIMACE */
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* TABLET */
 
 @media (min-width: 601px) and (max-width: 1050px) {
   .site-header {
-    padding: 25px 7%;
+    width: 86%;
+    padding: 25px 0 20px;
   }
 
   .content {
-    padding-top: 40px;
+    width: 86%;
+    padding: 42px 5%;
   }
 }
 
@@ -822,16 +939,17 @@ header.intro {
   }
 
   .site-header {
-    height: 120px;
-    padding: 30px 8%;
+    width: 84%;
+    height: auto;
+    padding: 25px 0 19px;
   }
 
   .logo {
-    font-size: 38px;
+    font-size: 27px;
   }
 
   .logo-sub {
-    margin-left: 27px;
+    margin-left: 18px;
   }
 
   .logo-dot {
@@ -839,10 +957,14 @@ header.intro {
     width: 4px;
     height: 4px;
     margin-left: 4px;
+    margin-top: 4px;
   }
 
   .content {
-    padding: 25px 7% 60px;
+    width: 88%;
+    margin: 0 auto 40px;
+    padding: 34px 7%;
+    border-radius: 18px;
   }
 
   header.intro {
@@ -903,6 +1025,27 @@ header.intro {
     right: 13px;
     width: 38px;
     height: 38px;
+  }
+
+  /* AKTIVNÍ ZASTAVENÍ NA MOBILU */
+
+  .step.active .step-header {
+    min-height: 76px;
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .step.active .step-header::after {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+
+  .step.active .step-title {
+    font-size: 17px;
+  }
+
+  .step.active .step-status {
+    font-size: 11px;
   }
 
   .button-row {
@@ -999,6 +1142,8 @@ header.intro {
 <body>
 <main class="page">
 
+<!-- AKVARELOVÉ POZADÍ -->
+
 <svg
   class="watercolor"
   viewBox="0 0 1440 1800"
@@ -1078,7 +1223,7 @@ header.intro {
   </g>
 </svg>
 
-<!-- KLIKNUTELNÉ LOGO -->
+<!-- LOGO -->
 
 <header class="site-header">
   <a class="logo-link" href="index.html" aria-label="Kousek jinam, úvodní stránka">
@@ -1088,6 +1233,8 @@ header.intro {
     </div>
   </a>
 </header>
+
+<!-- HLAVNÍ KARTA -->
 
 <div class="content">
 
@@ -1100,6 +1247,8 @@ header.intro {
     Každé další zastavení se otevře až po dokončení toho předchozího.
   </p>
 </header>
+
+<!-- POSTUP -->
 
 <section class="progress-area">
   <div class="progress-heading">
@@ -1120,7 +1269,7 @@ header.intro {
     <span class="step-number">1</span>
     <span class="step-info">
       <span class="step-title">Strom bublin</span>
-      <span class="step-status" id="status1">Odemčeno</span>
+      <span class="step-status" id="status1">Klikni a otevři toto zastavení</span>
     </span>
   </button>
 
@@ -1291,7 +1440,7 @@ header.intro {
 
 </section>
 
-<!-- ZÁVĚREČNÁ ČÁST -->
+<!-- ZÁVĚR -->
 
 <section class="finished" id="finished">
   <h2>Kousek jinam. Do sebe.</h2>
@@ -1456,7 +1605,9 @@ function completeStep(number) {
     nextStep.classList.add("active");
 
     document.getElementById("header" + next).disabled = false;
-    document.getElementById("status" + next).textContent = "Odemčeno";
+
+    document.getElementById("status" + next).textContent =
+      "Klikni a otevři toto zastavení";
 
     nextStep.scrollIntoView({
       behavior: "smooth",
@@ -1498,8 +1649,9 @@ function submitFeedback() {
     return;
   }
 
-  // Zde je potřeba doplnit napojení na službu,
-  // která bude odpovědi skutečně ukládat.
+  // Zatím se zpětná vazba pouze vypíše do konzole.
+  // Pro skutečné ukládání je potřeba napojit formulář na službu.
+
   console.log("Zpětná vazba:", message);
 
   document.getElementById("feedbackForm").classList.remove("visible");
@@ -1511,5 +1663,6 @@ function submitFeedback() {
   });
 }
 </script>
+
 </body>
 </html>
