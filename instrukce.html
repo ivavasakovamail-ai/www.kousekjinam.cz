@@ -135,20 +135,21 @@ h1 {
 }
 
 .intro {
-  max-width: 760px;
   margin: 25px 0 50px;
 }
 
-.intro p {
-  margin: 0 0 17px;
-  color: var(--green);
-  font-size: 16px;
-  line-height: 1.8;
+.intro-highlight {
+  margin: 0;
+  color: var(--teal);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(27px, 3.2vw, 38px);
+  line-height: 1.35;
 }
 
-.intro strong {
-  color: var(--teal);
-  font-weight: 700;
+.intro-highlight em {
+  color: var(--gold);
+  font-size: 1.15em;
+  font-style: italic;
 }
 
 /* DVA KROKY */
@@ -226,8 +227,16 @@ h1 {
 /* ZÁVĚR */
 
 .ending {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 55px;
   margin-top: 42px;
-  max-width: 680px;
+  max-width: 900px;
+}
+
+.ending-content {
+  min-width: 0;
 }
 
 .ending h2 {
@@ -271,7 +280,14 @@ h1 {
   color: #FFFDF5;
   text-decoration: none;
   font-size: 15px;
+  white-space: nowrap;
   transition: background .2s ease, transform .2s ease;
+}
+
+.ending-button {
+  justify-self: end;
+  align-self: center;
+  margin-top: 0;
 }
 
 .button:hover {
@@ -302,6 +318,18 @@ h1 {
 
   .step {
     padding: 22px 20px;
+  }
+
+  .ending {
+    column-gap: 30px;
+  }
+
+  .ending h2 {
+    font-size: 32px;
+  }
+
+  .ending-button {
+    padding: 17px 23px;
   }
 }
 
@@ -356,8 +384,8 @@ h1 {
     margin: 20px 0 40px;
   }
 
-  .intro p {
-    font-size: 15px;
+  .intro-highlight {
+    font-size: 27px;
   }
 
   .section {
@@ -394,6 +422,8 @@ h1 {
   }
 
   .ending {
+    grid-template-columns: 1fr;
+    gap: 0;
     margin-top: 35px;
   }
 
@@ -406,7 +436,8 @@ h1 {
     font-size: 23px !important;
   }
 
-  .button {
+  .ending-button {
+    justify-self: stretch;
     width: 100%;
     min-height: 52px;
     margin-top: 22px;
@@ -573,10 +604,8 @@ h1 {
       <h1>Nejprve pár informací</h1>
 
       <div class="intro">
-        <p>
-          Začít můžeš <strong>kdekoliv</strong>. Tempo i trasu si
-          <strong>určuješ sám</strong>. Celou výpravou tě
-          <strong>krok za krokem provede tento web přímo v telefonu.</strong>
+        <p class="intro-highlight">
+          Začít můžeš <em>kdekoliv.</em>
         </p>
       </div>
     </section>
@@ -592,6 +621,12 @@ h1 {
             <div class="number">01</div>
             <h3>Cesta</h3>
           </div>
+
+          <p>
+            Tempo i trasu si <strong>určuješ sám.</strong>
+            <strong>Celou výpravou tě krok za krokem provede
+            tento web přímo v telefonu.</strong>
+          </p>
 
           <p>
             Klikni na zastavení. <strong>Nejprve se ti zobrazí instrukce
@@ -622,20 +657,24 @@ h1 {
 
     <!-- ZÁVĚR -->
     <section class="ending">
-      <h2>A co tě čeká na konci?</h2>
 
-      <p>
-        Žádné medaile ani diplomy.
-        <strong>Jen dobrý pocit. A ten je mnohem lepší.</strong>
-      </p>
+      <div class="ending-content">
+        <h2>A co tě čeká na konci?</h2>
 
-      <p class="final-line">
-        Teď už jen vyrazit.
-      </p>
+        <p>
+          Žádné medaile ani diplomy.
+          <strong>Jen dobrý pocit. A ten je mnohem lepší.</strong>
+        </p>
 
-      <a href="vyprava-tri-zastaveni.html" class="button">
+        <p class="final-line">
+          Teď už jen vyrazit.
+        </p>
+      </div>
+
+      <a href="vyprava-tri-zastaveni.html" class="button ending-button">
         Jdu na to <span aria-hidden="true">→</span>
       </a>
+
     </section>
 
   </div>
