@@ -202,6 +202,9 @@ header.intro {
   border-radius: 12px;
   overflow: hidden;
   transition: opacity 0.3s ease, border-color 0.3s ease;
+
+  /* Rezerva prostor nad kartou při automatickém scrollování. */
+  scroll-margin-top: 20px;
 }
 
 .step.active {
@@ -222,7 +225,6 @@ header.intro {
   opacity: 1;
 }
 
-/* Celá karta hotového zastavení je klikací. */
 .step.done:not(.review) {
   cursor: pointer;
 }
@@ -432,7 +434,6 @@ header.intro {
 .back-button:hover { background: #E3EFEB; }
 .step.open .step-header { padding-right: 75px; }
 
-/* Hotové zastavení zůstává viditelné v přehledu. */
 .step.done .step-header {
   display: flex;
   cursor: pointer;
@@ -443,7 +444,6 @@ header.intro {
   display: none;
 }
 
-/* Režim opětovného prohlížení hotového úkolu. */
 .step.done.review .step-content {
   display: block;
 }
@@ -468,7 +468,6 @@ header.intro {
   display: none;
 }
 
-/* Při prohlížení není celá karta jedním velkým klikacím tlačítkem. */
 .step.done.review {
   cursor: default;
 }
@@ -1060,7 +1059,7 @@ header.intro {
   <div class="reward-content">
     <div class="reward-symbol" aria-hidden="true">
       <svg viewBox="0 0 48 48" fill="none">
-    <path d="M24 40V20" stroke="#285D59" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M24 40V20" stroke="#285D59" stroke-width="1.7" stroke-linecap="round"/>
         <path d="M24 20C17 14 19 7 24 5C29 7 31 14 24 20Z" stroke="#168E87" stroke-width="1.6" stroke-linejoin="round"/>
         <path d="M24 29C13 29 9 22 10 16C19 16 24 21 24 29Z" stroke="#168E87" stroke-width="1.6" stroke-linejoin="round"/>
         <path d="M24 34C24 25 29 19 39 19C39 27 34 34 24 34Z" stroke="#168E87" stroke-width="1.6" stroke-linejoin="round"/>
@@ -1177,9 +1176,16 @@ function openStep(number) {
     document.getElementById("task" + number).classList.remove("visible");
   }
 
-  step.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
+  /*
+    Po otevření posuň stránku tak, aby byl vidět
+    nadpis právě otevřeného zastavení.
+    requestAnimationFrame počká na překreslení otevřené karty.
+  */
+  requestAnimationFrame(() => {
+    step.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
   });
 }
 
