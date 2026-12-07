@@ -88,7 +88,6 @@ body {
   font-size: 30px;
   line-height: .95;
   letter-spacing: -1.4px;
-  text-decoration: none;
 }
 
 .logo-main { font-style: normal; }
@@ -221,6 +220,16 @@ header.intro {
   background: rgba(231, 239, 232, 0.94);
   border: 1px solid #C9DCD1;
   opacity: 1;
+}
+
+/* Celá karta hotového zastavení je klikací. */
+.step.done:not(.review) {
+  cursor: pointer;
+}
+
+.step.done:not(.review):hover {
+  border-color: var(--turquoise);
+  box-shadow: 0 4px 14px rgba(22, 142, 135, 0.10);
 }
 
 .step-header {
@@ -423,37 +432,46 @@ header.intro {
 .back-button:hover { background: #E3EFEB; }
 .step.open .step-header { padding-right: 75px; }
 
+/* Hotové zastavení zůstává viditelné v přehledu. */
 .step.done .step-header {
   display: flex;
   cursor: pointer;
 }
 
-.step.done .step-header:hover {
-  background: rgba(22, 142, 135, 0.06);
-}
-
-.step.done .step-content {
+.step.done:not(.review) .step-content,
+.step.done:not(.review) .back-button {
   display: none;
 }
 
-.step.done.open .step-content {
+/* Režim opětovného prohlížení hotového úkolu. */
+.step.done.review .step-content {
   display: block;
 }
 
-.step.done .back-button {
-  display: none;
-}
-
-.step.done.open .back-button {
+.step.done.review .back-button {
   display: inline-flex;
 }
 
-.step.done.open .step-header {
-  padding-right: 75px;
+.step.done.review .reward-content {
+  display: none;
 }
 
-.step.done .reward-content { display: block; }
-.step.done.open .reward-content { display: none; }
+.step.done.review .travel-panel {
+  display: none;
+}
+
+.step.done.review .task-panel {
+  display: block;
+}
+
+.step.done.review .task-panel .button-row {
+  display: none;
+}
+
+/* Při prohlížení není celá karta jedním velkým klikacím tlačítkem. */
+.step.done.review {
+  cursor: default;
+}
 
 .bubble-description {
   position: relative;
@@ -605,7 +623,6 @@ header.intro {
 
 .reward-content { display: none; padding: 34px 24px; text-align: center; animation: appear 0.6s ease; }
 .step.done .reward-content { display: block; }
-.step.done.open .reward-content { display: none; }
 
 .reward-symbol {
   display: flex;
@@ -800,7 +817,6 @@ header.intro {
   .step.active .step-header::after { padding: 7px 9px; font-size: 11px; }
   .step.active .step-title { font-size: 17px; }
   .step.active .step-status { font-size: 11px; }
-  .step.done.open .step-header { padding-right: 65px; }
   .button-row { margin-top: 32px; }
   .action-button { width: 100%; min-height: 49px; padding: 13px 16px; font-size: 13px; }
   .reward-content { padding: 27px 18px; }
@@ -1062,7 +1078,7 @@ header.intro {
 </section>
 
 <section class="finished" id="finished">
-  <h2>Kousek jinam. Blíž k sobě.</h2>
+  <h2>Kousek jinam. Do sebe.</h2>
   <p>
     Jsi na konci. Snad sis všiml něčeho,
     co ti jindy uniká. Možná ses na chvíli zastavil u myšlenek,
@@ -1129,23 +1145,34 @@ let completed = 0;
 let currentStep = 1;
 let currentPhase = "travel";
 
+/*
+  Otevření zastavení:
+  - nedokončené zastavení se otevře běžným způsobem,
+  - dokončené zastavení se otevře v režimu prohlížení,
+  - budoucí zamčená zastavení zůstanou nepřístupná.
+*/
 function openStep(number) {
-  if (number > completed + 1 || number < 1) return;
-
-  currentStep = number;
+  if (number < 1 || number > completed + 1) return;
 
   const step = document.getElementById("step" + number);
+  if (!step) return;
+
   const isDone = step.classList.contains("done");
 
-  currentPhase = isDone ? "done" : "travel";
+  if (number <= completed && !isDone) return;
 
   document.querySelectorAll(".step").forEach(item => {
-    item.classList.remove("open");
+    item.classList.remove("open", "review");
   });
+
+  currentStep = number;
+  currentPhase = isDone ? "review" : "travel";
 
   step.classList.add("open");
 
-  if (!isDone) {
+  if (isDone) {
+    step.classList.add("review");
+  } else {
     document.getElementById("travel" + number).classList.remove("hidden");
     document.getElementById("task" + number).classList.remove("visible");
   }
@@ -1156,15 +1183,27 @@ function openStep(number) {
   });
 }
 
+/*
+  Zavření zastavení:
+  - u dokončeného zastavení se vrátí odměna,
+  - u nedokončeného se vrátí úvodní část s cestou.
+*/
 function closeStep(number) {
   if (number !== currentStep) return;
 
   const step = document.getElementById("step" + number);
-  step.classList.remove("open");
+  if (!step) return;
 
-  currentPhase = step.classList.contains("done")
-    ? "done"
-    : "travel";
+  step.classList.remove("open", "review");
+
+  if (step.classList.contains("done")) {
+    currentPhase = "done";
+  } else {
+    currentPhase = "travel";
+
+    document.getElementById("travel" + number).classList.remove("hidden");
+    document.getElementById("task" + number).classList.remove("visible");
+  }
 
   step.scrollIntoView({
     behavior: "smooth",
@@ -1176,6 +1215,7 @@ function arriveAtStep(number) {
   if (number !== completed + 1 || number !== currentStep) return;
 
   currentPhase = "task";
+
   document.getElementById("travel" + number).classList.add("hidden");
   document.getElementById("task" + number).classList.add("visible");
 
@@ -1195,9 +1235,14 @@ function completeStep(number) {
   completed++;
 
   const step = document.getElementById("step" + number);
-  step.classList.remove("open", "active");
+
+  step.classList.remove("open", "active", "review");
   step.classList.add("done");
 
+  /*
+    Záhlaví zůstává povolené, aby bylo možné
+    otevřít hotovou kartu i přes její nadpis.
+  */
   document.getElementById("header" + number).disabled = false;
 
   document.getElementById("progressCount").textContent =
@@ -1226,11 +1271,35 @@ function completeStep(number) {
   }
 }
 
+/*
+  Kliknutí na celou plochu hotové karty.
+  Vnitřní tlačítka mají vlastní funkce a neotevírají kartu
+  podruhé. V režimu prohlížení zůstává aktivní šipka zpět.
+*/
+document.querySelectorAll(".step").forEach(step => {
+  step.addEventListener("click", function(event) {
+    if (!step.classList.contains("done")) return;
+    if (step.classList.contains("review")) return;
+
+    if (
+      event.target.closest(
+        "button, a, input, textarea, select, label"
+      )
+    ) {
+      return;
+    }
+
+    const number = Number(step.id.replace("step", ""));
+    openStep(number);
+  });
+});
+
 function showFinale() {
   if (completed !== 3) return;
 
   const finale = document.getElementById("finished");
   finale.classList.add("visible");
+
   document.getElementById("feedback").classList.add("visible");
 
   finale.scrollIntoView({
@@ -1307,4 +1376,57 @@ function submitFeedback() {
   const error = document.getElementById("feedbackError");
 
   if (!message) {
-    alert("Napiš mi pros
+    alert("Napiš mi prosím alespoň pár slov.");
+    return;
+  }
+
+  if (!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
+    alert("Adresa pro odesílání zpětné vazby není správně nastavena.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Odesílám…";
+  error.style.display = "none";
+
+  cleanupFeedbackFrame();
+
+  feedbackFrame = document.createElement("iframe");
+  feedbackFrame.name = "feedbackTarget";
+  feedbackFrame.style.display = "none";
+  feedbackFrame.title = "Odeslání zpětné vazby";
+  document.body.appendChild(feedbackFrame);
+
+  const form = document.createElement("form");
+  form.id = "feedbackSendingForm";
+  form.method = "POST";
+  form.action = GOOGLE_SCRIPT_URL;
+  form.target = feedbackFrame.name;
+  form.style.display = "none";
+
+  const messageInput = document.createElement("input");
+  messageInput.type = "hidden";
+  messageInput.name = "message";
+  messageInput.value = message;
+
+  const websiteInput = document.createElement("input");
+  websiteInput.type = "text";
+  websiteInput.name = "website";
+  websiteInput.value = "";
+  websiteInput.autocomplete = "off";
+  websiteInput.tabIndex = -1;
+
+  form.appendChild(messageInput);
+  form.appendChild(websiteInput);
+  document.body.appendChild(form);
+
+  feedbackTimeout = setTimeout(function() {
+    showFeedbackError();
+  }, 20000);
+
+  form.submit();
+}
+</script>
+
+</body>
+</html>
