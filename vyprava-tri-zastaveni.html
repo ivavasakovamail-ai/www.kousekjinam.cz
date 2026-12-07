@@ -423,9 +423,37 @@ header.intro {
 .back-button:hover { background: #E3EFEB; }
 .step.open .step-header { padding-right: 75px; }
 
-.step.done .step-header,
-.step.done .step-content,
-.step.done .back-button { display: none; }
+.step.done .step-header {
+  display: flex;
+  cursor: pointer;
+}
+
+.step.done .step-header:hover {
+  background: rgba(22, 142, 135, 0.06);
+}
+
+.step.done .step-content {
+  display: none;
+}
+
+.step.done.open .step-content {
+  display: block;
+}
+
+.step.done .back-button {
+  display: none;
+}
+
+.step.done.open .back-button {
+  display: inline-flex;
+}
+
+.step.done.open .step-header {
+  padding-right: 75px;
+}
+
+.step.done .reward-content { display: block; }
+.step.done.open .reward-content { display: none; }
 
 .bubble-description {
   position: relative;
@@ -577,6 +605,7 @@ header.intro {
 
 .reward-content { display: none; padding: 34px 24px; text-align: center; animation: appear 0.6s ease; }
 .step.done .reward-content { display: block; }
+.step.done.open .reward-content { display: none; }
 
 .reward-symbol {
   display: flex;
@@ -771,6 +800,7 @@ header.intro {
   .step.active .step-header::after { padding: 7px 9px; font-size: 11px; }
   .step.active .step-title { font-size: 17px; }
   .step.active .step-status { font-size: 11px; }
+  .step.done.open .step-header { padding-right: 65px; }
   .button-row { margin-top: 32px; }
   .action-button { width: 100%; min-height: 49px; padding: 13px 16px; font-size: 13px; }
   .reward-content { padding: 27px 18px; }
@@ -1094,37 +1124,52 @@ header.intro {
 
 <script>
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzfvYVNuXNFJLHxaBGC95ob2GNRv8q611KY97eX2z-GABfSRRLaPNcxyaSdoWadzHlj/exec";
+
 let completed = 0;
 let currentStep = 1;
 let currentPhase = "travel";
 
 function openStep(number) {
-  if (number > completed + 1 || number <= completed) return;
+  if (number > completed + 1 || number < 1) return;
 
   currentStep = number;
-  currentPhase = "travel";
-
-  document.querySelectorAll(".step").forEach(step => {
-    step.classList.remove("open");
-  });
 
   const step = document.getElementById("step" + number);
+  const isDone = step.classList.contains("done");
+
+  currentPhase = isDone ? "done" : "travel";
+
+  document.querySelectorAll(".step").forEach(item => {
+    item.classList.remove("open");
+  });
+
   step.classList.add("open");
 
-  document.getElementById("travel" + number).classList.remove("hidden");
-  document.getElementById("task" + number).classList.remove("visible");
+  if (!isDone) {
+    document.getElementById("travel" + number).classList.remove("hidden");
+    document.getElementById("task" + number).classList.remove("visible");
+  }
 
-  step.scrollIntoView({ behavior: "smooth", block: "center" });
+  step.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }
 
 function closeStep(number) {
-  if (number !== currentStep || number <= completed) return;
+  if (number !== currentStep) return;
 
   const step = document.getElementById("step" + number);
   step.classList.remove("open");
-  currentPhase = "travel";
 
-  step.scrollIntoView({ behavior: "smooth", block: "center" });
+  currentPhase = step.classList.contains("done")
+    ? "done"
+    : "travel";
+
+  step.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }
 
 function arriveAtStep(number) {
@@ -1153,7 +1198,7 @@ function completeStep(number) {
   step.classList.remove("open", "active");
   step.classList.add("done");
 
-  document.getElementById("header" + number).disabled = true;
+  document.getElementById("header" + number).disabled = false;
 
   document.getElementById("progressCount").textContent =
     completed + " ze 3 dokončeno";
@@ -1174,7 +1219,10 @@ function completeStep(number) {
     document.getElementById("status" + next).textContent =
       "Klikni a otevři toto zastavení";
 
-    nextStep.scrollIntoView({ behavior: "smooth", block: "center" });
+    nextStep.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
   }
 }
 
@@ -1185,7 +1233,10 @@ function showFinale() {
   finale.classList.add("visible");
   document.getElementById("feedback").classList.add("visible");
 
-  finale.scrollIntoView({ behavior: "smooth", block: "start" });
+  finale.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
 function openFeedback() {
@@ -1256,57 +1307,4 @@ function submitFeedback() {
   const error = document.getElementById("feedbackError");
 
   if (!message) {
-    alert("Napiš mi prosím alespoň pár slov.");
-    return;
-  }
-
-  if (!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
-    alert("Adresa pro odesílání zpětné vazby není správně nastavena.");
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Odesílám…";
-  error.style.display = "none";
-
-  cleanupFeedbackFrame();
-
-  feedbackFrame = document.createElement("iframe");
-  feedbackFrame.name = "feedbackTarget";
-  feedbackFrame.style.display = "none";
-  feedbackFrame.title = "Odeslání zpětné vazby";
-  document.body.appendChild(feedbackFrame);
-
-  const form = document.createElement("form");
-  form.id = "feedbackSendingForm";
-  form.method = "POST";
-  form.action = GOOGLE_SCRIPT_URL;
-  form.target = feedbackFrame.name;
-  form.style.display = "none";
-
-  const messageInput = document.createElement("input");
-  messageInput.type = "hidden";
-  messageInput.name = "message";
-  messageInput.value = message;
-
-  const websiteInput = document.createElement("input");
-  websiteInput.type = "text";
-  websiteInput.name = "website";
-  websiteInput.value = "";
-  websiteInput.autocomplete = "off";
-  websiteInput.tabIndex = -1;
-
-  form.appendChild(messageInput);
-  form.appendChild(websiteInput);
-  document.body.appendChild(form);
-
-  feedbackTimeout = setTimeout(function() {
-    showFeedbackError();
-  }, 20000);
-
-  form.submit();
-}
-</script>
-
-</body>
-</html>
+    alert("Napiš mi pros
